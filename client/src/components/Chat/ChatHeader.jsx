@@ -98,10 +98,11 @@ function ChatHeader({ isMobile = false, onBackClick }) {
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="h-14 sm:h-16 px-3 sm:px-4 flex items-center justify-between border-b border-border bg-card shrink-0 relative z-50"
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="h-16 sm:h-[68px] px-3 sm:px-4 flex items-center justify-between border-b border-border bg-surface shrink-0 relative z-50"
     >
       {/* Left */}
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
         {isMobile && (
           <Button
             variant="icon"
@@ -119,10 +120,11 @@ function ChatHeader({ isMobile = false, onBackClick }) {
         />
 
         <div className="min-w-0">
-          <h3 className="font-semibold text-sm sm:text-base truncate">
+          <h3 className="font-bold text-[15px] sm:text-[17px] leading-tight tracking-[-0.01em] truncate">
             {currentChatUser?.name || "John Doe"}
           </h3>
-          <p className="text-xs text-muted-foreground">
+          <p className={`flex items-center gap-1.5 min-h-4 text-xs font-semibold ${online ? "text-success" : "text-muted-foreground"}`}>
+            {online && <span className="w-[7px] h-[7px] rounded-full bg-success" />}
             {online === null ? "" : online ? "Online" : "Offline"}
           </p>
         </div>
@@ -143,7 +145,7 @@ function ChatHeader({ isMobile = false, onBackClick }) {
               });
           }}
         >
-          <Phone size={18} className="sm:w-5 sm:h-5" />
+          <Phone size={19} strokeWidth={2.2} className="sm:w-5 sm:h-5" />
         </Button>
 
         <Button
@@ -159,7 +161,7 @@ function ChatHeader({ isMobile = false, onBackClick }) {
               });
           }}
         >
-          <Video size={18} className="sm:w-5 sm:h-5" />
+          <Video size={19} strokeWidth={2.2} className="sm:w-5 sm:h-5" />
         </Button>
 
         <Button
@@ -168,7 +170,7 @@ function ChatHeader({ isMobile = false, onBackClick }) {
           className="w-9 h-9 sm:w-10 sm:h-10 hidden sm:flex"
           onClick={() => setShowSearch((v) => !v)}
         >
-          <Search size={18} className="sm:w-5 sm:h-5" />
+          <Search size={19} strokeWidth={2.2} className="sm:w-5 sm:h-5" />
         </Button>
       </div>
 
@@ -183,10 +185,10 @@ function ChatHeader({ isMobile = false, onBackClick }) {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="absolute left-0 right-0 top-full overflow-hidden z-50"
             >
-              <div className="bg-transparent shadow-lg transition-shadow duration-200 ease-out px-2">
-                <div className="bg-card flex items-center gap-0 mt-2">
+              <div className="px-3 pb-3">
+                <div className="bg-card flex items-center gap-0 mt-2 p-1.5 rounded-2xl shadow-lift-soft">
                   <div className="flex-1 relative">
-                    <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Search size={16} strokeWidth={2.4} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground z-10" />
                     <Input
                       ref={(el) => {
                         if (el && showSearch) el.focus();
@@ -200,7 +202,7 @@ function ChatHeader({ isMobile = false, onBackClick }) {
                           onNext();
                         }
                       }}
-                      className="pl-9 pr-24 bg-transparent border border-border rounded-md w-full transition-all duration-150 ease-out focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                      className="pl-10 pr-36 h-10 rounded-xl w-full focus-visible:ring-0 focus-visible:border-transparent focus-visible:bg-muted"
                     />
 
                     {/* prev/next + counter - placed inside input on the right */}
@@ -208,30 +210,30 @@ function ChatHeader({ isMobile = false, onBackClick }) {
                       <button
                         aria-label="Previous result"
                         onClick={onPrev}
-                        className={`p-1 rounded text-muted-foreground hover:text-foreground ${!searchMatches?.length ? "opacity-40 pointer-events-none" : ""}`}
+                        className={`press p-1 rounded-full text-muted-foreground hover:bg-card hover:text-foreground cursor-pointer ${!searchMatches?.length ? "opacity-40 pointer-events-none" : ""}`}
                       >
-                        <ChevronUp size={14} />
+                        <ChevronUp size={15} strokeWidth={2.4} />
                       </button>
 
-                      <div className="text-[12px] text-muted-foreground min-w-[36px] text-center">
+                      <div className="text-[12px] font-semibold tabular-nums text-muted-foreground min-w-[36px] text-center">
                         {searchMatches?.length ? `${(searchIndex || 0) + 1}/${searchMatches.length}` : `0/0`}
                       </div>
 
                       <button
                         aria-label="Next result"
                         onClick={onNext}
-                        className={`p-1 rounded text-muted-foreground hover:text-foreground ${!searchMatches?.length ? "opacity-40 pointer-events-none" : ""}`}
+                        className={`press p-1 rounded-full text-muted-foreground hover:bg-card hover:text-foreground cursor-pointer ${!searchMatches?.length ? "opacity-40 pointer-events-none" : ""}`}
                       >
-                        <ChevronDown size={14} />
+                        <ChevronDown size={15} strokeWidth={2.4} />
                       </button>
                     </div>
 
                     <button
                       aria-label="Close search"
                       onClick={onCloseSearch}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      className="press absolute right-2 top-1/2 -translate-y-1/2 grid place-items-center w-7 h-7 rounded-full bg-card text-muted-foreground hover:text-foreground shadow-card cursor-pointer"
                     >
-                      <X size={18} />
+                      <X size={15} strokeWidth={2.4} />
                     </button>
                   </div>
                 </div>

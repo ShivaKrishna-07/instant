@@ -11,6 +11,7 @@ import { Input } from "../ui/input";
 import { motion } from "framer-motion";
 import { Mic, Paperclip, Smile } from "lucide-react";
 import { Button } from "../ui/button";
+import { useTheme } from "@/components/ThemeProvider";
 
 const CaptureAudio = dynamic(() => import("../common/CaptureAudio"), {
   ssr: false,
@@ -24,6 +25,7 @@ function MessageBar() {
   const [showAudioRecorder, setShowAudioRecorder] = useState(false);
   const emojiPickerRef = useRef(null);
   const fileInputRef = useRef(null);
+  const { theme } = useTheme();
 
   // handle outside click for emoji picker
   useEffect(() => {
@@ -121,30 +123,31 @@ function MessageBar() {
     <motion.div 
     initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-    className="border-t border-border h-18 px-4 flex items-center gap-2 relative bg-card">
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    className="border-t border-border min-h-[68px] px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-2.5 relative bg-surface shrink-0">
       {!showAudioRecorder ? (
         <>
           {isUploading && (
-            <div className="absolute inset-0 bg-panel-header-background/90 flex items-center justify-center z-50">
-              <div className="flex items-center gap-3">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
-                <span className="text-white text-sm">Uploading image...</span>
+            <div className="glass absolute inset-0 flex items-center justify-center z-50 animate-fade">
+              <div className="flex items-center gap-3 rounded-full bg-card px-4 py-2 shadow-lift-soft">
+                <div className="animate-spin rounded-full h-5 w-5 border-[2.5px] border-muted border-t-primary"></div>
+                <span className="text-sm font-semibold text-foreground">Uploading image...</span>
               </div>
             </div>
           )}
           {/* Left icons */}
           <div className="flex gap-5">
             
-            <Button variant="icon" size="icon" className="shrink-0 w-9 h-9 sm:w-10 sm:h-10">
-              <Paperclip size={18} className="sm:w-5 sm:h-5" />
+            <Button variant="icon" size="icon" className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 text-muted-foreground">
+              <Paperclip size={18} strokeWidth={2.2} className="sm:w-5 sm:h-5" />
             </Button>
           </div>
 
-          {/* Input */}
-          <div className="flex-1 full rounded-lg h-10 flex items-center">
+          {/* Input: a muted pill with the emoji button inside */}
+          <div className="relative flex-1 h-10 flex items-center">
             <Input
               placeholder="Type a message..."
-              className="pr-10 text-sm sm:text-base"
+              className="h-10 rounded-full pl-4 pr-11 text-sm sm:text-[15px]"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -152,7 +155,7 @@ function MessageBar() {
             <Button
               variant="icon"
               size="iconSm"
-              className="absolute right-18 top-1/2 -translate-y-1/2"
+              className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 text-muted-foreground active:scale-90"
               title="Emoji"
               id="emoji-open"
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
@@ -160,36 +163,41 @@ function MessageBar() {
 
             <Smile
               size={18}
+              strokeWidth={2.2}
               />
               </Button>
             {showEmojiPicker && (
               <div
               ref={emojiPickerRef}
-              className="absolute bottom-19 right-16 z-40"
+              className="absolute bottom-full mb-4 right-0 z-40 overflow-hidden rounded-2xl shadow-lift animate-pop origin-bottom-right"
               >
                 <EmojiPicker
                   onEmojiClick={(e) => setMessage(message + e.emoji)}
-                  theme="dark"
+                  theme={theme === "dark" ? "dark" : "light"}
                   />
               </div>
             )}
           </div>
-          <div className="flex w-10 items-center justify-center">
+          <div className="flex w-[42px] items-center justify-center">
             <div>
               {message.trim() !== "" ? (
-                <MdSend
-                  className="text-panel-header-icon cursor-pointer text-xl"
+                <Button
+                  variant="send"
+                  size="icon"
                   title="Send"
                   onClick={sendMessage}
-                />
+                  className="shrink-0 w-[42px] h-[42px] animate-pop"
+                >
+                  <MdSend className="ml-0.5" />
+                </Button>
               ) : (
                 <Button
                   variant="send"
                   size="icon"
                   onClick={() => setShowAudioRecorder(true)}
-                  className="shrink-0 w-9 h-9 sm:w-10 sm:h-10"
+                  className="shrink-0 w-[42px] h-[42px] animate-pop"
                 >
-                  <Mic size={16} className="sm:w-[18px] sm:h-[18px]" />
+                  <Mic size={18} strokeWidth={2.4} />
                 </Button>
               )}
             </div>

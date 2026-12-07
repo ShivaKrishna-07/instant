@@ -59,7 +59,7 @@ function ContextMenu({ options, cordinates, contextMenu, setContextMenu }) {
   
   return (
     <div
-      className={`bg-dropdown-background fixed py-2 z-100 rounded-md shadow-lg ${
+      className={`bg-popover text-popover-foreground fixed p-1.5 z-100 min-w-48 rounded-2xl shadow-lift-soft animate-pop origin-top-left ${
         contextMenu ? "block" : "hidden"
       }`}
       style={{
@@ -73,9 +73,9 @@ function ContextMenu({ options, cordinates, contextMenu, setContextMenu }) {
           <li
             key={option.name}
             onClick={(e) => handleClick(e, option.callback)}
-            className="px-5 py-2 hover:bg-dropdown-background-hover cursor-pointer"
+            className="px-3 py-2 rounded-lg hover:bg-muted active:bg-accent transition-colors duration-150 cursor-pointer"
           >
-            <span className="text-white">{option.name}</span>
+            <span className="text-sm font-semibold text-foreground">{option.name}</span>
           </li>
         ))}
       </ul>

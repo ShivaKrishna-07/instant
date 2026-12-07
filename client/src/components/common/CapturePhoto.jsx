@@ -128,7 +128,7 @@ function CapturePhoto({ setImage, onClose }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-50 bg-black flex flex-col"
+        className="canvas fixed inset-0 z-50 flex flex-col"
       >
         <motion.div
           initial={{ y: -20, opacity: 0 }}
@@ -136,19 +136,19 @@ function CapturePhoto({ setImage, onClose }) {
           transition={{ delay: 0.1 }}
           className="flex items-center justify-between p-4 sm:p-6"
         >
-          <Button variant="ghost" size="icon" onClick={handleClose} className="text-white hover:bg-white/10">
-            <X size={24} />
+          <Button variant="outline" size="icon" onClick={handleClose}>
+            <X size={20} />
           </Button>
-          <span className="text-white font-medium">Take Photo</span>
-          <Button variant="ghost" size="icon" onClick={toggleCamera} className="text-white hover:bg-white/10">
+          <span className="text-lg font-extrabold tracking-[-0.03em] text-foreground">Take Photo</span>
+          <Button variant="outline" size="icon" onClick={toggleCamera}>
             <RotateCcw size={20} />
           </Button>
         </motion.div>
 
-        <div className="flex-1 flex items-center justify-center relative overflow-hidden">
+        <div className="flex-1 flex items-center justify-center relative overflow-hidden px-4">
           {error ? (
-            <div className="text-center p-8">
-              <p className="text-white/70 mb-4">{error}</p>
+            <div className="text-center p-8 rounded-sheet bg-card shadow-lift-soft animate-pop">
+              <p className="text-sm font-semibold text-muted-foreground mb-4">{error}</p>
               <Button variant="outline" onClick={startCamera}>
                 Try Again
               </Button>
@@ -159,7 +159,7 @@ function CapturePhoto({ setImage, onClose }) {
               animate={{ scale: 1, opacity: 1 }}
               src={capturedImage}
               alt="Captured"
-              className="max-h-full max-w-full object-contain"
+              className="max-h-full max-w-full object-contain rounded-[28px] shadow-lift"
             />
           ) : (
             <>
@@ -168,7 +168,7 @@ function CapturePhoto({ setImage, onClose }) {
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-                    className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full"
+                    className="w-9 h-9 border-[2.5px] border-muted border-t-primary rounded-full"
                   />
                 </div>
               )}
@@ -177,7 +177,7 @@ function CapturePhoto({ setImage, onClose }) {
                 autoPlay
                 playsInline
                 muted
-                className={`max-h-full max-w-full object-contain ${facingMode === "user" ? "scale-x-[-1]" : ""} ${isLoading ? "opacity-0" : "opacity-100"} transition-opacity duration-300`}
+                className={`max-h-full max-w-full object-contain rounded-[28px] bg-black shadow-lift ${facingMode === "user" ? "scale-x-[-1]" : ""} ${isLoading ? "opacity-0" : "opacity-100"} transition-opacity duration-300`}
               />
             </>
           )}
@@ -193,11 +193,11 @@ function CapturePhoto({ setImage, onClose }) {
         >
           {capturedImage ? (
             <>
-              <Button variant="outline" size="lg" onClick={handleRetake} className="border-white/20 text-white hover:bg-white/10 gap-2">
+              <Button variant="outline" size="lg" onClick={handleRetake} className="gap-2">
                 <RotateCcw size={18} />
                 Retake
               </Button>
-              <Button size="lg" onClick={handleConfirm} className="bg-white text-black hover:bg-white/90 gap-2">
+              <Button size="lg" onClick={handleConfirm} className="gap-2">
                 <Check size={18} />
                 Use Photo
               </Button>
@@ -208,10 +208,10 @@ function CapturePhoto({ setImage, onClose }) {
               whileTap={{ scale: 0.95 }}
               onClick={handleCapture}
               disabled={isLoading || !!error}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-card shadow-float flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-4 border-black/20 flex items-center justify-center">
-                <CameraIcon size={24} className="text-black" />
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-primary shadow-ink flex items-center justify-center">
+                <CameraIcon size={24} strokeWidth={2.3} className="text-primary-foreground" />
               </div>
             </motion.button>
           )}

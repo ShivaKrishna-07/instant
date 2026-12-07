@@ -16,23 +16,23 @@ function PhotoLibrary({ setImage, onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 flex justify-center items-center">
-      <div className="max-h-[90vh] w-max bg-gray-900 gap-6 rounded-lg p-4 overflow-auto">
+    <div className="fixed inset-0 z-50 flex justify-center items-center bg-[rgba(23,23,30,0.32)] backdrop-blur-[3px] dark:bg-black/60 animate-fade">
+      <div className="max-h-[90vh] w-max bg-card text-card-foreground gap-6 rounded-sheet p-5 shadow-lift overflow-auto animate-pop">
         <div>
-          <IoClose className="h-10 w-10 cursor-pointer float-right" onClick={onClose} />
+          <IoClose className="press box-content h-5 w-5 p-1.5 cursor-pointer float-right rounded-full bg-muted text-muted-foreground hover:text-foreground" onClick={onClose} />
         </div>
-        <div className="grid grid-cols-3 justify-center items-center gap-x-12 gap-y-8 p-6 w-full">
+        <div className="grid grid-cols-3 justify-center items-center gap-x-8 gap-y-6 p-6 w-full">
           {images.map((image, index) => (
             <div
               key={index}
-              className="h-32 w-32 cursor-pointer"
+              className="press h-28 w-28 cursor-pointer grid place-items-center rounded-full hover:bg-muted active:scale-95"
               onClick={() => {
                 setImage(image);
                 onClose();
               }}
             >
               <div className="size-24 relative">
-                <Image src={image} alt={`avatar-${index}`} className="rounded-full" fill />
+                <Image src={image} alt={`avatar-${index}`} className="rounded-full bg-muted" fill />
               </div>
             </div>
           ))}

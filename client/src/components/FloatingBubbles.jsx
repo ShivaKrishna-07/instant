@@ -34,11 +34,11 @@ export default function FloatingBubbles() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/30 shadow-xl"
+              className="p-4 rounded-[20px] bg-card shadow-lift-soft"
             >
               <Icon
                 size={bubble.size}
-                className="text-primary/60"
+                className="text-foreground/70"
                 strokeWidth={1.5}
               />
             </motion.div>
@@ -46,9 +46,9 @@ export default function FloatingBubbles() {
         );
       })}
       
-      {/* Gradient orbs */}
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      {/* Two faint lights, as the film's canvas */}
+      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-brand/[0.07] rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-tick/[0.08] rounded-full blur-3xl" />
     </div>
   );
 }

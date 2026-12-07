@@ -82,21 +82,21 @@ export default function LoginPage() {
   const showLoader = status === "loading" || (status === "authenticated" && loading) || loading;
 
   return (
-    <div className="min-h-screen flex">
+    <div className="canvas min-h-screen flex lg:p-3 lg:gap-3">
       <GlobalLoader isLoading={showLoader} message={status === "loading" ? "Preparing..." : "Signing you in..."} />
       {/* Left side - Login */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="w-full lg:w-1/2 flex flex-col items-center justify-center p-8 lg:p-16 relative"
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full lg:w-1/2 flex flex-col items-center justify-center p-8 lg:p-16 relative bg-card lg:rounded-card lg:shadow-lift-soft"
       >
         {/* Theme toggle */}
-        <div className="absolute top-6 right-6">
+        <div className="absolute top-5 right-5">
           <ThemeToggle />
         </div>
 
-        <div className="w-full max-w-md space-y-10">
+        <div className="w-full max-w-md space-y-9">
           {/* Logo */}
           <div className="flex justify-center lg:justify-start">
             <Logo size="lg" />
@@ -109,8 +109,8 @@ export default function LoginPage() {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="space-y-3"
           >
-            <h1 className="text-3xl lg:text-4xl font-bold tracking-tight">Welcome to Instant</h1>
-            <p className="text-muted-foreground text-lg">Fast, minimal, premium messaging for everyone.</p>
+            <h1 className="text-4xl lg:text-5xl font-extrabold leading-[1.05] tracking-[-0.045em]">Welcome to <span className="text-brand">Instant</span></h1>
+            <p className="text-muted-foreground text-lg font-medium">Fast, minimal, premium messaging for everyone.</p>
           </motion.div>
 
           {/* Google login button */}
@@ -155,8 +155,8 @@ export default function LoginPage() {
             className="text-sm text-muted-foreground text-center lg:text-left"
           >
             By continuing, you agree to our{' '}
-            <a href="#" className="text-primary hover:underline">Terms of Service</a> and{' '}
-            <a href="#" className="text-primary hover:underline">Privacy Policy</a>
+            <a href="#" className="font-semibold text-foreground hover:underline">Terms of Service</a> and{' '}
+            <a href="#" className="font-semibold text-foreground hover:underline">Privacy Policy</a>
           </motion.p>
         </div>
       </motion.div>
@@ -166,7 +166,7 @@ export default function LoginPage() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="hidden lg:flex w-1/2 relative overflow-hidden"
+        className="hidden lg:flex w-1/2 relative overflow-hidden rounded-card"
       >
         <LoginVisual />
       </motion.div>

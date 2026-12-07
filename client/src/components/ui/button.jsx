@@ -4,28 +4,31 @@ import { cva } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+// Pill buttons as in the film: ink for the main action, the blue accent only where one action matters most,
+// a soft lift on hover and a springy squeeze on press.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium cursor-pointer ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.98]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold tracking-[-0.01em] cursor-pointer select-none ring-offset-background transition-[transform,background-color,box-shadow,color,opacity] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.96]",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent/50 hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        google: "bg-card text-card-foreground border border-border hover:bg-secondary shadow-sm font-medium",
-        send: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full shadow-md hover:shadow-lg hover:scale-105",
-        icon: "hover:bg-muted rounded-full",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-ink hover:-translate-y-px",
+        destructive: "bg-destructive-deep text-white hover:bg-destructive shadow-end",
+        outline: "border border-border bg-card text-foreground shadow-card hover:bg-muted",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
+        ghost: "text-ink-soft hover:bg-muted hover:text-foreground",
+        link: "text-brand underline-offset-4 hover:underline",
+        brand: "bg-brand text-brand-foreground hover:bg-brand-deep shadow-brand hover:-translate-y-px",
+        google: "bg-card text-card-foreground border border-border shadow-card hover:bg-surface hover:shadow-lift-soft",
+        send: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-ink hover:scale-105",
+        icon: "text-ink-soft hover:bg-muted hover:text-foreground",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-12 rounded-lg px-8 text-base",
-        xl: "h-14 rounded-xl px-10 text-lg",
+        default: "h-10 px-5 py-2",
+        sm: "h-9 px-4",
+        lg: "h-12 px-7 text-base",
+        xl: "h-14 px-9 text-base",
         icon: "h-10 w-10",
-        iconSm: "h-8 w-8",
+        iconSm: "h-9 w-9",
         iconLg: "h-12 w-12",
       },
     },

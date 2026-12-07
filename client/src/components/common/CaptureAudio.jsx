@@ -182,14 +182,14 @@ function CaptureAudio({ hide }) {
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
         <button
           onClick={handleDelete}
-          className="w-9 h-9 flex items-center justify-center rounded-full text-red-600 hover:bg-red-600/10"
+          className="w-10 h-10 flex items-center justify-center rounded-full text-destructive-deep hover:bg-destructive/10 transition-colors cursor-pointer"
           title="Delete"
         >
           <Trash2 size={16} />
         </button>
       </motion.div>
 
-      <div className="flex-1 flex items-center gap-3 bg-muted/50 rounded-full px-3 py-2 min-w-0">
+      <div className="flex-1 flex items-center gap-3 bg-muted rounded-full h-10 px-3.5 min-w-0">
         {/* Indicator: recording dot or playback control */}
         <AnimatePresence mode="wait">
           {isRecording ? (
@@ -199,7 +199,7 @@ function CaptureAudio({ hide }) {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}
-                className="w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0"
+                className="w-2.5 h-2.5 rounded-full bg-faint shrink-0"
               />
             ) : (
               <motion.div
@@ -207,7 +207,7 @@ function CaptureAudio({ hide }) {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}
-                className="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"
+                className="w-2.5 h-2.5 rounded-full bg-destructive shrink-0 shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-destructive)_18%,transparent)]"
                 style={{ animation: "pulse 1.5s ease-in-out infinite" }}
               />
             )
@@ -227,10 +227,10 @@ function CaptureAudio({ hide }) {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-700/40"
+              className="w-7 h-7 flex items-center justify-center rounded-full bg-primary text-primary-foreground shrink-0 cursor-pointer"
               aria-label="Play/Pause recording"
             >
-              {isPlaying ? <Pause size={14} /> : <Play size={14} />}
+              {isPlaying ? <Pause size={13} fill="currentColor" strokeWidth={0} /> : <Play size={13} fill="currentColor" strokeWidth={0} className="ml-0.5" />}
             </motion.button>
           ) : (
             <motion.div key="empty" className="w-2.5 h-2.5" />
@@ -241,7 +241,7 @@ function CaptureAudio({ hide }) {
           {Array.from({ length: 24 }).map((_, i) => (
             <motion.div
               key={i}
-              className="w-[2px] bg-foreground/60 rounded-full"
+              className="w-[3px] bg-wave-played rounded-full"
               initial={{ height: 4 }}
               animate={
                 (isRecording && !isPaused) || isPlaying
@@ -258,14 +258,14 @@ function CaptureAudio({ hide }) {
           ))}
         </div>
 
-        <span className="text-xs font-medium tabular-nums shrink-0">{formatTime(duration)}</span>
+        <span className="text-xs font-semibold tabular-nums text-muted-foreground shrink-0">{formatTime(duration)}</span>
       </div>
 
       {isRecording && (
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <button
             onClick={handlePauseResume}
-            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-700/40"
+            className="w-10 h-10 flex items-center justify-center rounded-full text-ink-soft hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
             title="Pause/Resume"
           >
             {isPaused ? <Play size={16} /> : <Pause size={16} />}
@@ -277,7 +277,7 @@ function CaptureAudio({ hide }) {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <button
             onClick={handleStop}
-            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-700/40"
+            className="w-10 h-10 flex items-center justify-center rounded-full text-ink-soft hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
             title="Stop"
           >
             <Square size={16} />
@@ -288,7 +288,7 @@ function CaptureAudio({ hide }) {
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
         <button
           onClick={handleSend}
-          className="w-9 h-9 flex items-center justify-center rounded-full bg-primary text-primary-foreground hover:brightness-105"
+          className="w-[42px] h-[42px] flex items-center justify-center rounded-full bg-primary text-primary-foreground shadow-ink hover:bg-primary/90 transition-colors cursor-pointer"
           title="Send"
         >
           <Send size={16} />

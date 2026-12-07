@@ -51,7 +51,7 @@ function ChatListHeader() {
       </div>
       <div className="flex gap-6 items-center">
         <BsFillChatLeftTextFill
-          className="text-panel-header-icon cursor-pointer text-xl"
+          className="press cursor-pointer text-xl text-ink-soft hover:text-foreground"
           title="New Chat"
           onClick={handleAllContactsPage}
         />
@@ -60,7 +60,7 @@ function ChatListHeader() {
           <button
             onClick={() => router.push("/profile")}
             title="Profile"
-            className="w-9 h-9 rounded-full overflow-hidden border border-border"
+            className="press w-9 h-9 rounded-full overflow-hidden ring-1 ring-border hover:ring-2"
           >
             <Avatar type="sm" image={userInfo?.profile_image || "/default_avatar.png"} />
           </button>

@@ -56,26 +56,27 @@ function ChatList() {
   const hideOnMobile = isNarrow && !!currentChatUser;
 
   return (
-    <div className={`h-screen min-h-0 flex flex-col bg-card ${hideOnMobile ? 'hidden' : isNarrow ? 'absolute inset-0 z-40 w-full' : 'w-72 xl:w-80 border-r border-border shrink-0'}`}>
+    <div className={`min-h-0 flex flex-col bg-card ${hideOnMobile ? 'hidden' : isNarrow ? 'absolute inset-0 z-40 w-full h-screen' : 'h-full w-80 xl:w-[22rem] rounded-card shadow-lift-soft overflow-hidden shrink-0'}`}>
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.2 }}
-        className="p-3 sm:p-4 border-b border-border shrink-0"
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="px-4 pt-4 pb-3 shrink-0"
       >
-        <div className="flex items-center justify-between mb-3 sm:mb-4">
+        <div className="flex items-center justify-between mb-4">
           <Logo size="sm" />
-          <div className="flex items-center gap-0.5 sm:gap-1 relative">
+          <div className="flex items-center gap-1 relative">
             <ThemeToggle />
             <Button variant="icon" size="iconSm" onClick={() => setPageType("new-chat") }>
-              <Plus size={18} />
+              <Plus size={18} strokeWidth={2.4} />
             </Button>
-              <Button variant="icon" size="iconSm" onClick={() => router.push('/profile')} className="p-0">
+              <Button variant="icon" size="iconSm" onClick={() => router.push('/profile')} className="p-0 ml-1 ring-2 ring-transparent hover:ring-border">
                 <Avatar type="xs" image={userInfo?.profile_image || '/default_avatar.png'} />
               </Button>
           </div>
         </div>
+        {pageType === "default" && <h2 className="mb-3 px-0.5 text-[26px] font-extrabold leading-none tracking-[-0.04em]">Chats</h2>}
 
         {/* Search */}
         <div className="relative">
@@ -85,7 +86,7 @@ function ChatList() {
 
       {/* Contact list */}
       {pageType === "default" ? (
-        <div className="flex-1 overflow-y-auto p-2 min-h-0">
+        <div className="flex-1 overflow-y-auto px-2 pb-2 min-h-0">
           <List searchQuery={searchQuery} />
         </div>
       ) : (

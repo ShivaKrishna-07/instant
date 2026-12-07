@@ -79,20 +79,20 @@ function Avatar({ type, image, setImage }, ref) {
             {typeof image === "string" ? (
               // plain img for dynamic object/data URLs or simple paths
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover" />
+              <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover bg-muted" />
             ) : (
-              <Image src={image} alt="avatar" className="rounded-full" fill />
+              <Image src={image} alt="avatar" className="rounded-full bg-muted" fill />
             )}
           </div>
         )}
         {type === "sm" && (
-          <div className="relative h-10 w-10">
+          <div className="relative h-[42px] w-[42px]">
             {typeof image === "string" ? (
               // plain img for dynamic object/data URLs or simple paths
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover" />
+              <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover bg-muted" />
             ) : (
-              <Image src={image} alt="avatar" className="rounded-full" fill />
+              <Image src={image} alt="avatar" className="rounded-full bg-muted" fill />
             )}
           </div>
         )}
@@ -100,9 +100,9 @@ function Avatar({ type, image, setImage }, ref) {
           <div className="relative h-14 w-14">
             {typeof image === "string" ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover" />
+              <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover bg-muted" />
             ) : (
-              <Image src={image} alt="avatar" className="rounded-full" fill />
+              <Image src={image} alt="avatar" className="rounded-full bg-muted" fill />
             )}
           </div>
         )}
@@ -113,7 +113,7 @@ function Avatar({ type, image, setImage }, ref) {
             onMouseLeave={() => setHover(false)}
           >
             <div
-              className={`z-10 absolute top-0 left-0 h-60 w-60 flex items-center justify-center flex-col text-center gap-2 rounded-full bg-photopicker-overlay-background ${
+              className={`z-10 absolute top-0 left-0 h-60 w-60 flex items-center justify-center flex-col text-center gap-2 rounded-full bg-[rgba(23,23,30,0.55)] text-white text-sm font-semibold backdrop-blur-[2px] animate-fade ${
                 hover ? "visible" : "hidden"
               }`}
               onClick={showContextMenu}
@@ -128,10 +128,10 @@ function Avatar({ type, image, setImage }, ref) {
                 Change Profile Picture
               </span>
             </div>
-            <div className="h-60 w-60">
+            <div className="h-60 w-60 rounded-full shadow-lift-soft">
               {typeof image === "string" ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover" />
+                <img src={image} alt="avatar" className="rounded-full w-full h-full object-cover bg-muted" />
               ) : (
                 <Image
                   src={image}

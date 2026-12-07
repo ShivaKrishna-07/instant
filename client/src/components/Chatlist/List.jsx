@@ -45,7 +45,7 @@ function List({ searchQuery = "" }) {
   }, []);
 
   return (
-    <div className="bg-search-input-container-background flex-1 overflow-auto min-h-0 custom-scrollbar relative">
+    <div className="flex-1 overflow-auto min-h-0 relative">
 
       {loading ? (
         <div className="p-6 flex items-center justify-center">
@@ -54,8 +54,11 @@ function List({ searchQuery = "" }) {
       ) : (
         <div>
           {filteredConversations.length === 0 ? (
-            <div className="p-8 flex flex-col items-center justify-center gap-4">
-              <p className="text-sm text-muted-foreground">No conversations yet</p>
+            <div className="px-6 py-12 flex flex-col items-center justify-center gap-4 text-center animate-rise">
+              <div className="w-14 h-14 rounded-[18px] bg-muted flex items-center justify-center">
+                <Plus size={22} strokeWidth={2.4} className="text-muted-foreground" />
+              </div>
+              <p className="text-sm font-semibold text-muted-foreground">No conversations yet</p>
               <Button
                 onClick={() => dispatch({ type: reducerCases.SET_ALL_CONTACTS_PAGE })}
                 aria-label="New chat"
@@ -70,9 +73,9 @@ function List({ searchQuery = "" }) {
               {filteredConversations.map((c, idx) => (
                 <motion.div
                   key={c.partnerid || c.partnerId || c.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2, delay: idx * 0.05 }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <ChatLIstItem data={c} />
                 </motion.div>

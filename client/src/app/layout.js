@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const theme = localStorage.getItem('instant-theme') || 'dark';
+                const theme = localStorage.getItem('instant-theme') || 'light';
                 document.documentElement.classList.add(theme);
               } catch (e) {}
             `,
@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
         />
         <link rel="shortcut icon" href="/logo.png" type="image/x-icon" />
       </head>
-      <body className={`${inter.variable} antialiased bg-background text-foreground`}>
+      <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
         <Providers>
           {children}
         </Providers>

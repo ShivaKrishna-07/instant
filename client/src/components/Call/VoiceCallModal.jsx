@@ -66,15 +66,9 @@ export default function VoiceCallModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black"
+          className="canvas fixed inset-0 z-50"
         >
           <div className="relative h-full w-full flex flex-col">
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-white/[0.02] blur-3xl" />
-              </div>
-            </div>
 
             {/* Top bar (show only when connected) */}
             {(connected) && (
@@ -82,11 +76,11 @@ export default function VoiceCallModal({
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="relative z-10 p-4 sm:p-6 flex items-center"
+                className="relative z-10 p-4 sm:p-6 flex items-center justify-center"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-white/80 text-sm font-medium">
+                <div className="flex items-center gap-2.5 rounded-full bg-card px-4 py-2 shadow-lift-soft">
+                  <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+                  <span className="text-foreground text-sm font-bold tabular-nums">
                     {formatTime(callTime)}
                   </span>
                 </div>
@@ -106,7 +100,7 @@ export default function VoiceCallModal({
                   {[0, 0.3, 0.6].map((d, i) => (
                     <motion.div
                       key={i}
-                      className="absolute inset-0 rounded-full border border-white/10"
+                      className="absolute inset-0 rounded-full border-2 border-foreground/10"
                       animate={{ scale: [1, 1.25 + i * 0.15, 1], opacity: [0.25, 0, 0.25] }}
                       transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: d }}
                     />
@@ -115,7 +109,7 @@ export default function VoiceCallModal({
                   <motion.div
                     initial={{ scale: 0.9 }}
                     animate={{ scale: 1 }}
-                    className="absolute inset-4 sm:inset-5 md:inset-6 rounded-full overflow-hidden border-2 border-white/10 shadow-2xl"
+                    className="absolute inset-4 sm:inset-5 md:inset-6 rounded-full overflow-hidden ring-4 ring-card shadow-lift bg-[radial-gradient(120%_90%_at_30%_20%,#fde8d7_0%,#f7d1c4_100%)]"
                   >
                     <img
                       src={displayContact.profile_image}
@@ -131,10 +125,10 @@ export default function VoiceCallModal({
                   transition={{ delay: 0.2 }}
                   className="space-y-2"
                 >
-                  <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.04em] text-foreground">
                     {displayContact.name}
                   </h2>
-                  <p className="text-white/50 text-sm">
+                  <p className="text-muted-foreground text-sm font-semibold">
                     {phase === 'calling'
                       ? 'Calling...'
                       : phase === 'incoming'
@@ -152,15 +146,15 @@ export default function VoiceCallModal({
               transition={{ type: "spring", damping: 25, delay: 0.3 }}
               className="relative z-10 p-6 sm:p-8 pb-8 sm:pb-12"
             >
-              <div className="flex items-center justify-center gap-6">
+              <div className="glass mx-auto w-fit flex items-center justify-center gap-4 sm:gap-5 rounded-full px-4 py-3 shadow-lift-soft">
                 {phase === 'incoming' ? (
                   <>
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={onDecline || onClose}
-                      className="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 
-                                 text-white flex items-center justify-center"
+                      className="w-16 h-16 rounded-full bg-destructive-deep hover:bg-destructive 
+                                 text-white shadow-end flex items-center justify-center cursor-pointer"
                     >
                       <Phone size={28} strokeWidth={2.2} className="rotate-[135deg]" />
                     </motion.button>
@@ -169,8 +163,8 @@ export default function VoiceCallModal({
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={onAnswer}
-                      className="w-20 h-20 rounded-full bg-green-500 hover:bg-green-600 
-                                 text-white shadow-lg shadow-green-500/30"
+                      className="w-20 h-20 rounded-full bg-success hover:brightness-110 
+                                 text-white text-sm font-bold shadow-accept cursor-pointer"
                     >
                       Answer
                     </motion.button>
@@ -183,10 +177,10 @@ export default function VoiceCallModal({
                       whileTap={{ scale: 0.95 }}
                       onClick={toggleMute}
                       className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full 
-                        flex items-center justify-center transition-colors ${
+                        flex items-center justify-center transition-colors cursor-pointer ${
                         muted
-                          ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30'
-                          : 'bg-white/10 text-white hover:bg-white/20'
+                          ? 'bg-primary text-primary-foreground shadow-ink'
+                          : 'bg-card text-foreground shadow-float hover:bg-surface'
                       }`}
                     >
                       {muted
@@ -200,9 +194,9 @@ export default function VoiceCallModal({
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={onClose}
-                      className="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 
-                                 text-white shadow-lg shadow-red-500/30 
-                                 flex items-center justify-center"
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-destructive-deep hover:bg-destructive 
+                                 text-white shadow-end 
+                                 flex items-center justify-center cursor-pointer"
                     >
                       <Phone size={28} strokeWidth={2.2} className="rotate-[135deg]" />
                     </motion.button>
@@ -213,10 +207,10 @@ export default function VoiceCallModal({
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setSpeakerOn((p) => !p)}
                       className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full 
-                        flex items-center justify-center transition-colors ${
+                        flex items-center justify-center transition-colors cursor-pointer ${
                         speakerOn
-                          ? 'bg-white/20 text-white hover:bg-white/30'
-                          : 'bg-white/10 text-white/70 hover:bg-white/20'
+                          ? 'bg-primary text-primary-foreground shadow-ink'
+                          : 'bg-card text-foreground shadow-float hover:bg-surface'
                       }`}
                     >
                       {speakerOn

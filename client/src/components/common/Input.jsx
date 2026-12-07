@@ -2,9 +2,9 @@ import React from "react";
 
 function Input({ name, label, type, state, setState }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={name} className="text-teal-light text-lg px-1">
+        <label htmlFor={name} className="text-sm font-semibold text-ink-soft px-1">
           {name}
         </label>
       )}
@@ -15,7 +15,7 @@ function Input({ name, label, type, state, setState }) {
           id={name}
           value={state}
           onChange={(e) => setState(e.target.value)}
-          className="bg-input-background text-start focus:outline-none text-white h-1- rounded-lg px-5 py-4 w-full"
+          className="bg-muted text-start text-foreground font-medium rounded-xl px-4 h-11 w-full border border-transparent transition-[background-color,box-shadow,border-color] duration-200 focus:outline-none focus:bg-card focus:border-brand/40 focus:ring-4 focus:ring-brand/10"
         />
       </div>
     </div>

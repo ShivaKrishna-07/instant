@@ -72,9 +72,9 @@ function Main() {
   }, [currentChatUser]);
 
   return (
-    <div className="h-screen w-screen flex overflow-hidden">
+    <div className="canvas h-screen w-screen flex overflow-hidden lg:p-3 lg:gap-3">
       <ChatList />
-      <div className="flex-1 min-h-0 flex flex-col">
+      <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-card lg:rounded-card lg:shadow-lift-soft">
         {currentChatUser ? (
           messagesLoading ? (
             <ChatSkeleton />

@@ -1,86 +1,156 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* `dark:` follows the app's theme toggle (the .dark class on <html>), not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* =========================================================
-   Tailwind v4 Theme Tokens (FINAL VALUES ONLY)
+   Tailwind v4 theme tokens, taken from the pitch video
+   (motionkit/src/projects/instant/theme.ts): a soft page,
+   white cards, ink for "yours", one electric-blue accent
+   used sparingly, the read-tick blue, call green and red.
    ========================================================= */
 @theme {
-  /* Radius */
+  /* Type: Inter everywhere, tight tracking on headings */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Radius: 12 px base, rounder pieces for bubbles, cards and sheets */
   --radius: 0.75rem;
+  --radius-bubble: 1.125rem;
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.75rem;
 
   /* Light mode */
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(0 0% 9%);
+  --color-background: #f6f7f9;
+  --color-foreground: #171717;
 
-  --color-card: hsl(0 0% 98%);
-  --color-card-foreground: hsl(0 0% 9%);
+  --color-card: #ffffff;
+  --color-card-foreground: #171717;
 
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(0 0% 9%);
+  --color-popover: #ffffff;
+  --color-popover-foreground: #171717;
 
-  --color-primary: hsl(0 0% 9%);
-  --color-primary-foreground: hsl(0 0% 98%);
+  --color-primary: #171717;
+  --color-primary-foreground: #ffffff;
 
-  --color-secondary: hsl(0 0% 96%);
-  --color-secondary-foreground: hsl(0 0% 9%);
+  --color-secondary: #f0f0f0;
+  --color-secondary-foreground: #171717;
 
-  --color-muted: hsl(0 0% 94%);
-  --color-muted-foreground: hsl(0 0% 45%);
+  --color-muted: #f0f0f0;
+  --color-muted-foreground: #737373;
 
-  --color-accent: hsl(0 0% 94%);
-  --color-accent-foreground: hsl(0 0% 9%);
+  /* Hover fill (shadcn's "accent"); the brand colour is --color-brand */
+  --color-accent: #f0f0f0;
+  --color-accent-foreground: #171717;
 
-  --color-destructive: hsl(0 84% 60%);
-  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-destructive: #ef4444;
+  --color-destructive-deep: #dc2626;
+  --color-destructive-foreground: #ffffff;
 
-  --color-success: hsl(142 76% 36%);
-  --color-success-foreground: hsl(0 0% 100%);
+  --color-success: #16a34a;
+  --color-success-soft: #e7f6ec;
+  --color-success-foreground: #ffffff;
 
-  --color-border: hsl(0 0% 90%);
-  --color-input: hsl(0 0% 90%);
-  --color-ring: hsl(0 0% 9%);
+  --color-border: #e6e6e6;
+  --color-input: #e6e6e6;
+  --color-ring: #3f5bff;
 
-  /* App surfaces */
-  --color-surface: hsl(0 0% 98%);
-  --color-surface-elevated: hsl(0 0% 100%);
+  /* The one accent, its pressed shade and its soft wash */
+  --color-brand: #3f5bff;
+  --color-brand-deep: #2d44e0;
+  --color-brand-soft: #eceffe;
+  --color-brand-foreground: #ffffff;
+
+  /* Read ticks, the voice-note mic badge and the played waveform */
+  --color-tick: #34b7f1;
+  --color-wave: #c4c4c4;
+  --color-wave-played: #4a9eff;
+
+  /* Ink scale for hierarchy */
+  --color-ink-soft: #404040;
+  --color-faint: #a3a3a3;
+
+  /* App surfaces: bars (header, composer) and lifted cards */
+  --color-surface: #fafafa;
+  --color-surface-elevated: #ffffff;
+
+  /* Shadows that lift white cards off a light page */
+  --shadow-lift: 0 40px 90px rgba(23, 23, 30, 0.14), 0 12px 28px rgba(23, 23, 30, 0.08), 0 0 0 1px rgba(23, 23, 30, 0.05);
+  --shadow-lift-soft: 0 18px 40px rgba(23, 23, 30, 0.1), 0 4px 12px rgba(23, 23, 30, 0.06), 0 0 0 1px rgba(23, 23, 30, 0.05);
+  --shadow-card: 0 1px 2px rgba(23, 23, 30, 0.04), 0 0 0 1px rgba(23, 23, 30, 0.05);
+  --shadow-float: 0 8px 20px rgba(23, 23, 30, 0.14), 0 0 0 1px rgba(23, 23, 30, 0.06);
+  --shadow-ink: 0 12px 28px rgba(23, 23, 30, 0.25);
+  --shadow-brand: 0 12px 28px rgba(63, 91, 255, 0.32);
+  --shadow-end: 0 12px 26px rgba(220, 38, 38, 0.35);
+  --shadow-accept: 0 12px 26px rgba(22, 163, 74, 0.35);
+
+  /* Motion: a soft glide and a springy press */
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-rise: rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-fade: fade 0.24s ease-out both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
 }
 
 /* =========================================================
-   Dark Mode Overrides
+   Dark mode: the same system in ink, no glows
    ========================================================= */
 .dark {
-  --color-background: hsl(0 0% 0%);
-  --color-foreground: hsl(0 0% 98%);
+  --color-background: #0e0f12;
+  --color-foreground: #f5f5f5;
 
-  --color-card: hsl(0 0% 4%);
-  --color-card-foreground: hsl(0 0% 98%);
+  --color-card: #17181c;
+  --color-card-foreground: #f5f5f5;
 
-  --color-popover: hsl(0 0% 4%);
-  --color-popover-foreground: hsl(0 0% 98%);
+  --color-popover: #1c1d22;
+  --color-popover-foreground: #f5f5f5;
 
-  --color-primary: hsl(0 0% 98%);
-  --color-primary-foreground: hsl(0 0% 9%);
+  --color-primary: #f5f5f5;
+  --color-primary-foreground: #171717;
 
-  --color-secondary: hsl(0 0% 15%);
-  --color-secondary-foreground: hsl(0 0% 98%);
+  --color-secondary: #24262b;
+  --color-secondary-foreground: #f5f5f5;
 
-  --color-muted: hsl(0 0% 15%);
-  --color-muted-foreground: hsl(0 0% 64%);
+  --color-muted: #24262b;
+  --color-muted-foreground: #a1a1aa;
 
-  --color-accent: hsl(0 0% 15%);
-  --color-accent-foreground: hsl(0 0% 98%);
+  --color-accent: #24262b;
+  --color-accent-foreground: #f5f5f5;
 
-  --color-border: hsl(0 0% 15%);
-  --color-input: hsl(0 0% 15%);
-  --color-ring: hsl(0 0% 83%);
+  --color-destructive: #f05252;
+  --color-destructive-deep: #dc2626;
 
-  --color-surface: hsl(0 0% 4%);
-  --color-surface-elevated: hsl(0 0% 9%);
+  --color-success: #22c55e;
+  --color-success-soft: rgba(34, 197, 94, 0.14);
+
+  --color-border: #2a2c31;
+  --color-input: #2a2c31;
+  --color-ring: #6b80ff;
+
+  --color-brand: #5b73ff;
+  --color-brand-deep: #4a62f5;
+  --color-brand-soft: rgba(91, 115, 255, 0.14);
+
+  --color-wave: #4a4d55;
+
+  --color-ink-soft: #d4d4d8;
+  --color-faint: #71717a;
+
+  --color-surface: #131418;
+  --color-surface-elevated: #1c1d22;
+
+  --shadow-lift: 0 40px 90px rgba(0, 0, 0, 0.55), 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-lift-soft: 0 18px 40px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-float: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-ink: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
 /* =========================================================
-   Base Styles
+   Base styles
    ========================================================= */
 @layer base {
   *,
@@ -89,10 +159,17 @@
     box-sizing: border-box;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    @apply bg-background text-foreground font-sans;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -105,12 +182,7 @@
   h6 {
     @apply text-foreground;
     margin: 0;
-  }
-
-  p,
-  span,
-  li {
-    @apply text-muted-foreground;
+    letter-spacing: -0.02em;
   }
 
   a {
@@ -120,16 +192,56 @@
   a:hover {
     text-decoration: underline;
   }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 22%, transparent);
+  }
 }
 
 /* =========================================================
    Components
    ========================================================= */
 @layer components {
+  /* Frosted bar, as the call controls in the film */
   .glass {
-    background-color: hsl(var(--color-surface-elevated) / 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: color-mix(in srgb, var(--color-surface-elevated) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  }
+
+  /* The film's canvas: near-white with two faint lights (accent and tick blue) and a soft dot grid */
+  .canvas {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(60% 50% at 18% 0%, color-mix(in srgb, var(--color-brand) 7%, transparent) 0%, transparent 70%),
+      radial-gradient(55% 50% at 100% 100%, color-mix(in srgb, var(--color-tick) 8%, transparent) 0%, transparent 70%),
+      radial-gradient(color-mix(in srgb, var(--color-foreground) 6%, transparent) 1.2px, transparent 1.6px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+  }
+
+  /* A loading block that shimmers, as the sheets in the film */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-card) 80%, transparent) 50%, transparent 100%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Springy press for anything tappable */
+  .press {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.2s ease, color 0.18s ease, opacity 0.18s ease;
+  }
+
+  .press:active {
+    transform: scale(0.94);
   }
 }
 
@@ -160,11 +272,63 @@
   }
 }
 
+/* Messages rise in from below, as in the film */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* =========================================================
-   Scrollbar (subtle, premium)
+   Scrollbar (thin, quiet)
    ========================================================= */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -172,10 +336,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--color-muted));
+  background-color: color-mix(in srgb, var(--color-foreground) 12%, transparent);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(var(--color-muted-foreground) / 0.5);
+  background-color: color-mix(in srgb, var(--color-foreground) 24%, transparent);
 }

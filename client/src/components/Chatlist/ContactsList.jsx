@@ -40,19 +40,19 @@ function ContactsList({ searchQuery = "" }) {
 
   return (
     <div className="flex-1 min-h-0 flex flex-col">
-      <div className="flex items-end px-3 py-4">
-        <div className="flex items-center gap-4 text-white">
+      <div className="flex items-end px-4 pb-2">
+        <div className="flex items-center gap-3 text-foreground">
           <BiArrowBack
-            className="cursor-pointer text-xl hover:text-teal-light transition"
+            className="press box-content cursor-pointer text-xl p-2 -ml-2 rounded-full text-ink-soft hover:bg-muted hover:text-foreground"
             onClick={() =>
               dispatch({ type: reducerCases.SET_ALL_CONTACTS_PAGE })
             }
           />
-          <span className="font-semibold">New Chat</span>
+          <span className="text-[22px] font-extrabold tracking-[-0.03em]">New Chat</span>
         </div>
       </div>
       <div
-        className="bg-search-input-container-background flex-1 overflow-y-auto min-h-0 custom-scrollbar"
+        className="flex-1 overflow-y-auto min-h-0"
         style={{ maxHeight: 'calc(100vh - 96px)', WebkitOverflowScrolling: 'touch' }}
       >
         {loading ? (
@@ -60,15 +60,15 @@ function ContactsList({ searchQuery = "" }) {
             <Loader message="Loading contacts..." />
           </div>
         ) : searchQuery ? (
-          <div className="px-4">
-            <div className="text-teal-light pl-2 py-3 font-semibold">Results</div>
+          <div className="px-2">
+            <div className="px-3 pt-3 pb-1.5 text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">Results</div>
             {filtered && filtered.length ? (
               filtered.map((user, idx) => (
                 <motion.div
                   key={user.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2, delay: idx * 0.03 }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <ChatLIstItem
                     data={user}
@@ -77,23 +77,23 @@ function ContactsList({ searchQuery = "" }) {
                 </motion.div>
               ))
             ) : (
-              <div className="p-8 flex flex-col items-center justify-center gap-3">
-                <div className="text-sm text-muted-foreground">No contacts match "{searchQuery}"</div>
+              <div className="p-8 flex flex-col items-center justify-center gap-3 animate-rise">
+                <div className="text-sm font-semibold text-muted-foreground">No contacts match "{searchQuery}"</div>
               </div>
             )}
           </div>
         ) : (
           Object.entries(contacts).map(([initialLetter, userList], index) => (
-            <div key={index} className="px-4">
-              <div className="text-teal-light pl-2 py-3 font-semibold">
+            <div key={index} className="px-2">
+              <div className="px-3 pt-3 pb-1.5 text-xs font-bold uppercase tracking-[0.08em] text-muted-foreground">
                 {initialLetter}
               </div>
               {userList.map((user, idx) => (
                 <motion.div
                   key={user.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2, delay: idx * 0.03 }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <ChatLIstItem
                     data={user}

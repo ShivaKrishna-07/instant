@@ -5,7 +5,7 @@ import MessageBar from "./MessageBar";
 
 function Chat({ isMobile = false, onBackClick }) {
   return (
-    <div className="flex-1 flex flex-col h-screen bg-background min-w-0">
+    <div className="flex-1 flex flex-col h-full min-h-0 bg-card min-w-0">
       <ChatHeader isMobile={isMobile} onBackClick={onBackClick} />
       <ChatContainer />
       <MessageBar />

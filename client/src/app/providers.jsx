@@ -14,7 +14,7 @@ import apiClient from "@/utils/api";
 export default function Providers({ children }) {
   return (
     <SessionProvider>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider defaultTheme="light">
         <StateProvider initialState={initialState} reducer={reducer}>
           <InnerFetch>{children}</InnerFetch>
         </StateProvider>

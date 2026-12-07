@@ -96,10 +96,8 @@ function ChatContainer() {
       ref={messagesContainerRef}
       className="h-[80vh] w-full relative grow overflow-auto custom-scrollbar"
     >
-      <div className="bg-chat-background absolute inset-0 h-full w-full opacity-5 pointer-events-none z-0" />
-
-      <div className="ml-4 my-6 relative z-40">
-        <div className="flex flex-col gap-1">
+      <div className="px-3 sm:px-5 py-5 relative z-40">
+        <div className="flex flex-col gap-1.5">
           {messages.map((message, index) => {
             const prev = messages[index - 1];
             const showDateHeader =
@@ -108,8 +106,8 @@ function ChatContainer() {
             return (
               <React.Fragment key={message.id || message.temp_id || index}>
                 {showDateHeader && (
-                  <div className="sticky top-0 z-30 flex justify-center py-2">
-                    <div className="px-3 py-1 bg-card/90 rounded-full text-sm text-muted-foreground">
+                  <div className="sticky top-0 z-30 flex justify-center py-2.5">
+                    <div className="glass px-3 py-1 rounded-full text-xs font-semibold text-muted-foreground shadow-card">
                       {getDateLabel(message?.created_at)}
                     </div>
                   </div>
@@ -160,7 +158,7 @@ function MessageBubble({
     while (idx !== -1) {
       if (idx > start) parts.push(text.slice(start, idx));
       parts.push(
-        <span key={idx} className="bg-yellow-300 text-black">
+        <span key={idx} className="bg-[#fde047] text-[#171717] rounded-[4px] px-0.5 -mx-0.5 shadow-[0_0_0_2px_rgba(234,179,8,0.35)]">
           {text.slice(idx, idx + q.length)}
         </span>
       );
@@ -175,31 +173,34 @@ function MessageBubble({
   return (
     <motion.div
       ref={refEl}
-      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+      initial={{ opacity: 0, y: 10, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.2, delay: index * 0.05 }}
+      transition={{ duration: 0.32, delay: Math.min(index * 0.02, 0.3), ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformOrigin: !isIncoming ? "100% 100%" : "0% 100%" }}
       className={`flex ${!isIncoming ? "justify-end" : "justify-start"}`}
     >
-      {/* TEXT */}
+      {/* TEXT: yours in ink, theirs in muted, a square corner on the speaker's side; time and ticks float in */}
       {message.type === "text" && (
         <div
-          className={`max-w-[75%] relative px-3 py-2 rounded-lg break-words whitespace-normal ${
+          className={`max-w-[75%] relative px-3.5 pt-2 pb-1.5 rounded-bubble break-words whitespace-normal ${
             !isIncoming
-              ? "pr-12 bg-[#f1f3f5] text-foreground rounded-br-none dark:bg-primary dark:text-primary-foreground"
-              : "pr-12 bg-muted text-muted-foreground rounded-bl-none"
+              ? "bg-primary text-primary-foreground rounded-br-[4px]"
+              : "bg-muted text-foreground rounded-bl-[4px]"
           }`}
         >
-          <p className={`text-sm leading-5 ${!isIncoming ? "text-primary-foreground pr-6" : "text-foreground pr-6"}`}>{renderHighlightedText()}</p>
+          <p className="text-[15px] font-medium leading-[1.35] tracking-[-0.01em]">
+            {renderHighlightedText()}
 
-          {/* timestamp + status - absolutely placed to the right inside bubble */}
-          <div className={`absolute right-2 bottom-1 flex items-center gap-1 ${!isIncoming ? "text-primary-foreground" : "text-muted-foreground"}`}>
-            <span className="text-[10px] leading-none">{formatTime24(message.created_at)}</span>
-            {message.sender_id === userInfo.id && (
-              <span className="flex items-center">
-                <MessageStatus status={message.message_status} />
-              </span>
-            )}
-          </div>
+            {/* timestamp + status, floated into the last line */}
+            <span className="float-right ml-2.5 mt-[5px] inline-flex items-center gap-1 leading-none">
+              <span className={`text-[11px] font-semibold tabular-nums ${!isIncoming ? "opacity-60" : "text-muted-foreground"}`}>{formatTime24(message.created_at)}</span>
+              {message.sender_id === userInfo.id && (
+                <span className="flex items-center">
+                  <MessageStatus status={message.message_status} />
+                </span>
+              )}
+            </span>
+          </p>
         </div>
       )}
 
@@ -222,7 +223,7 @@ function MessageBubble({
       )}
 
       {/* Outgoing avatar spacer */}
-      {!isIncoming && <div className="ml-1 w-4 h-8 invisible" />}
+      {!isIncoming && <div className="w-1 h-8 invisible" />}
     </motion.div>
   );
 }

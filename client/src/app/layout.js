@@ -1,9 +1,13 @@
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+});
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -33,7 +37,7 @@ export default function RootLayout({ children }) {
         />
         <link rel="shortcut icon" href="/logo.png" type="image/x-icon" />
       </head>
-      <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
+      <body className={`${dmSans.variable} ${bricolage.variable} font-sans antialiased bg-background text-foreground`}>
         <Providers>
           {children}
         </Providers>

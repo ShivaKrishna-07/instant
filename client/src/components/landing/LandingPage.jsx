@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import {
@@ -13,7 +12,6 @@ import {
   ChevronDown,
   ClipboardCheck,
   Globe2,
-  Headphones,
   Image as ImageIcon,
   Maximize,
   Minimize,
@@ -67,7 +65,7 @@ export function SiteHeader({ demo = false }) {
 
   const links = [
     { href: demo ? "/#features" : "#features", label: "Features" },
-    { href: demo ? "/#video" : "#video", label: "Product video" },
+    { href: demo ? "/#video" : "/demo", label: "Product video" },
   ];
 
   return (
@@ -138,26 +136,6 @@ export function SiteHeader({ demo = false }) {
   );
 }
 
-function AvatarStack() {
-  return (
-    <div className="flex -space-x-2.5" aria-label="Friends in the conversation">
-      {[1, 3, 5, 6].map((avatar) => (
-        <Image
-          key={avatar}
-          src={`/avatars/avatar-${avatar}.png`}
-          alt=""
-          width={31}
-          height={31}
-          className="size-[31px] rounded-full border-[2.5px] border-card object-cover"
-        />
-      ))}
-      <span className="grid size-[31px] place-items-center rounded-full border-[2.5px] border-card bg-brand-soft text-[9px] font-extrabold text-brand">
-        +2
-      </span>
-    </div>
-  );
-}
-
 function ChatPreview() {
   const ref = useRef(null);
   const isInView = useInView(ref, { margin: "-30px", once: false });
@@ -175,36 +153,27 @@ function ChatPreview() {
   }, [isInView, reducedMotion]);
 
   const lines = [
-    "I found a place near the beach 🌴",
-    "Friday works for me. Who’s booking?",
-    "Booked! We’re leaving at six.",
+    "I found a quiet spot by the water.",
+    "Friday works. I’ll send you the address.",
+    "Perfect. See you there.",
   ];
 
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-[500px]">
-      <motion.div
-        aria-hidden="true"
-        className="absolute -inset-8 rounded-[48px] bg-brand-soft/60 blur-3xl"
-        animate={!reducedMotion && isInView ? { opacity: [0.45, 0.8, 0.45], scale: [0.96, 1.04, 0.96] } : undefined}
-        transition={!reducedMotion && isInView ? { duration: 8, repeat: Infinity, ease: "easeInOut" } : undefined}
-      />
-      <motion.div
-        className="relative mx-auto w-[min(100%,390px)] rounded-[34px] border border-border/80 bg-card p-3.5 shadow-lift md:-rotate-2"
-        animate={!reducedMotion && isInView ? { y: [0, -8, 0] } : undefined}
-        transition={!reducedMotion && isInView ? { duration: 7, repeat: Infinity, ease: "easeInOut" } : undefined}
-      >
+      <div className="relative mx-auto w-[min(100%,390px)] rounded-[34px] border border-border/80 bg-card p-3.5 shadow-lift">
         <div className="overflow-hidden rounded-[25px] border border-border/60 bg-background">
           <div className="flex items-center justify-between border-b border-border/70 bg-card px-4 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="grid size-10 place-items-center rounded-[15px] bg-brand-soft text-brand">
-                <MessageCircle size={19} />
+              <div className="relative grid size-10 place-items-center rounded-full bg-brand-soft text-brand">
+                <span className="text-[13px] font-extrabold">M</span>
+                <span className="absolute bottom-0 right-0 size-3 rounded-full border-2 border-card bg-success" />
               </div>
               <div>
-                <p className="text-[14px] font-extrabold tracking-[-0.02em]">Weekend crew</p>
-                <p className="mt-0.5 text-[11px] font-medium text-muted-foreground">6 friends · all caught up</p>
+                <p className="text-[14px] font-extrabold tracking-[-0.02em]">Maya</p>
+                <p className="mt-0.5 text-[11px] font-medium text-muted-foreground">Online now</p>
               </div>
             </div>
-            <AvatarStack />
+            <span className="grid size-9 place-items-center rounded-full bg-muted text-muted-foreground"><Phone size={16} /></span>
           </div>
 
           <div className="flex min-h-[348px] flex-col gap-3.5 px-4 py-4">
@@ -265,7 +234,7 @@ function ChatPreview() {
                     <span className="ml-auto rounded-full bg-muted px-2 py-1 text-[9px] font-bold text-muted-foreground">312 messages</span>
                   </div>
                   <p className="border-t border-border/70 pt-2.5 text-[11px] font-semibold leading-relaxed text-ink-soft">
-                    Trip’s on for Friday. Maya booked the villa. Arjun will drive.
+                    You settled on Friday. Maya shared the address.
                   </p>
                 </motion.div>
               )}
@@ -279,25 +248,7 @@ function ChatPreview() {
             </span>
           </div>
         </div>
-      </motion.div>
-
-      <motion.div
-        className="glass absolute -left-2 top-[18%] hidden items-center gap-2 rounded-2xl border border-white/60 px-3.5 py-3 shadow-lift-soft sm:flex md:-left-12"
-        animate={!reducedMotion && isInView ? { y: [0, -6, 0] } : undefined}
-        transition={!reducedMotion && isInView ? { duration: 5.5, repeat: Infinity, ease: "easeInOut" } : undefined}
-      >
-        <span className="grid size-8 place-items-center rounded-xl bg-success-soft text-success"><AudioLines size={16} /></span>
-        <span className="text-[11px] font-extrabold">Voice note cleaned</span>
-        <Check size={13} className="text-success" />
-      </motion.div>
-      <motion.div
-        className="glass absolute -right-1 bottom-[15%] hidden items-center gap-2 rounded-2xl border border-white/60 px-3.5 py-3 shadow-lift-soft sm:flex md:-right-10"
-        animate={!reducedMotion && isInView ? { y: [0, 6, 0] } : undefined}
-        transition={!reducedMotion && isInView ? { duration: 6.5, repeat: Infinity, ease: "easeInOut" } : undefined}
-      >
-        <span className="grid size-8 place-items-center rounded-xl bg-brand-soft text-brand"><Globe2 size={16} /></span>
-        <span className="text-[11px] font-extrabold">Every voice, understood</span>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -305,8 +256,8 @@ function ChatPreview() {
 function SectionHeading({ eyebrow, title, description, centered = false }) {
   return (
     <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.17em] text-brand">{eyebrow}</p>
-      <h2 className="text-balance text-4xl font-extrabold leading-[1.04] tracking-[-0.05em] sm:text-5xl md:text-[3.6rem]">
+      <p className="mb-4 text-[13px] font-semibold text-brand">{eyebrow}</p>
+      <h2 className="text-balance text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
         {title}
       </h2>
       {description && <p className="mt-5 text-base font-medium leading-7 text-muted-foreground sm:text-lg">{description}</p>}
@@ -314,211 +265,185 @@ function SectionHeading({ eyebrow, title, description, centered = false }) {
   );
 }
 
-function FeatureCard({ icon: Icon, title, description, children, className = "", delay = 0 }) {
-  const reducedMotion = useReducedMotion();
+const SMART_FEATURES = [
+  { icon: Sparkles, title: "Catch me up", description: "A short summary, with links back to the messages that matter." },
+  { icon: AudioLines, title: "Cleaner voice notes", description: "Skip long pauses and get to the point without losing the speaker's words." },
+  { icon: Globe2, title: "Live translation", description: "Read messages and call captions in the language you prefer." },
+  { icon: ClipboardCheck, title: "Call recaps", description: "Keep the decisions and next steps from a call in the conversation." },
+  { icon: MapPinned, title: "Plan cards", description: "Turn a busy thread into one plan everyone can weigh in on." },
+  { icon: Radio, title: "Hold to talk", description: "Press and speak when a quick voice message is easier." },
+];
 
-  return (
-    <Reveal delay={delay} className={className}>
-      <motion.article
-        whileHover={reducedMotion ? undefined : { y: -4 }}
-        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-        className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[28px] border border-border/70 bg-card p-6 shadow-card transition-shadow hover:shadow-lift-soft sm:p-7"
-      >
-        <div className="mb-8 grid size-12 place-items-center rounded-[17px] bg-brand-soft text-brand transition-transform duration-300 group-hover:scale-105">
-          <Icon size={21} strokeWidth={2.2} />
-        </div>
-        <div className="relative z-10 mt-auto">
-          <h3 className="text-xl font-extrabold tracking-[-0.035em]">{title}</h3>
-          <p className="mt-2 max-w-[32ch] text-sm font-medium leading-6 text-muted-foreground">{description}</p>
-        </div>
-        <div className="pointer-events-none absolute right-5 top-6">{children}</div>
-      </motion.article>
-    </Reveal>
-  );
-}
-
-function WaveformBars() {
-  const reducedMotion = useReducedMotion();
+function SmartPreview({ active }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false });
-  const bars = [14, 24, 17, 34, 20, 28, 12, 31, 19, 38, 22, 15, 29, 19, 34, 16, 25, 12, 30, 18, 27, 14, 21, 33];
+  const reducedMotion = useReducedMotion();
+  const feature = SMART_FEATURES[active];
+  const Icon = feature.icon;
+  const waveform = [10, 20, 14, 29, 18, 34, 23, 16, 30, 12, 25, 18, 33, 15, 24, 11, 28, 18, 31, 13];
+
   return (
-    <div ref={ref} className="flex h-12 items-center gap-[3px]" aria-label="Voice note waveform">
-      {bars.map((height, index) => (
-        <motion.span
-          key={`${height}-${index}`}
-          className={`w-[3px] rounded-full ${index < 12 ? "bg-brand" : "bg-wave"}`}
-          style={{ height }}
-          animate={!reducedMotion && isInView ? { scaleY: [0.78, 1, 0.78] } : undefined}
-          transition={!reducedMotion && isInView ? { duration: 0.9, delay: index * 0.035, repeat: Infinity, ease: "easeInOut" } : undefined}
-        />
-      ))}
+    <div ref={ref} className="relative flex min-h-[370px] items-center justify-center overflow-hidden rounded-[28px] border border-border/70 bg-card p-5 shadow-card sm:min-h-[420px] sm:p-8">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={feature.title}
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.32, ease: glide }}
+          className="w-full max-w-[440px]"
+        >
+          <div className="mb-6 flex items-center gap-3 border-b border-border/70 pb-4">
+            <span className="grid size-10 place-items-center rounded-[13px] bg-brand-soft text-brand"><Icon size={19} /></span>
+            <div>
+              <p className="text-[14px] font-extrabold">{feature.title}</p>
+              <p className="text-[11px] font-semibold text-muted-foreground">Instant · in the conversation</p>
+            </div>
+          </div>
+          {active === 0 && (
+            <div className="flex flex-col gap-3">
+              <div className="max-w-[82%] rounded-[17px] rounded-bl-md bg-muted px-4 py-3 text-[13px] font-semibold">Friday works for me. I can pick us up.</div>
+              <div className="ml-auto max-w-[82%] rounded-[17px] rounded-br-md bg-primary px-4 py-3 text-[13px] font-semibold text-primary-foreground">Great — I’ll send the location.</div>
+              <div className="mt-2 rounded-[18px] border border-brand/20 bg-brand-soft/50 p-4">
+                <p className="flex items-center gap-2 text-[12px] font-extrabold"><Sparkles size={14} className="text-brand" /> While you were away</p>
+                <p className="mt-2 text-[13px] font-semibold leading-6">You settled on Friday. Maya offered to drive and shared the address.</p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand">Open the messages <ArrowRight size={12} /></span>
+              </div>
+            </div>
+          )}
+          {active === 1 && (
+            <div className="rounded-[20px] border border-border/70 bg-background p-5">
+              <p className="text-[12px] font-bold text-muted-foreground">VOICE NOTE · MAYA</p>
+              <p className="mt-2 text-[15px] font-semibold leading-6">“The entrance is on the west side, just past the little bookshop.”</p>
+              <div className="mt-5 flex items-center gap-3">
+                <span className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground"><Play size={15} fill="currentColor" /></span>
+                <div className="flex h-10 min-w-0 flex-1 items-center gap-[3px]" aria-label="Voice note waveform">
+                  {waveform.map((height, index) => <span key={index} className={`w-[3px] rounded-full ${index < 13 ? "bg-brand" : "bg-wave"}`} style={{ height }} />)}
+                </div>
+                <span className="text-[11px] font-bold tabular-nums text-muted-foreground">0:28</span>
+              </div>
+              <p className="mt-3 text-[11px] font-semibold text-success">Background pauses removed</p>
+            </div>
+          )}
+          {active === 2 && (
+            <div className="flex flex-col gap-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">Message translation</p>
+              <div className="max-w-[85%] rounded-[18px] rounded-br-md bg-primary px-4 py-3 text-[14px] font-semibold text-primary-foreground">I’ll meet you outside the station.</div>
+              <div className="max-w-[90%] rounded-[18px] rounded-bl-md border border-border bg-background px-4 py-3 text-[14px] font-semibold">
+                Te espero afuera de la estación.
+                <span className="mt-2 block text-[10px] font-bold text-brand">Translated from English</span>
+              </div>
+              <p className="text-[11px] font-medium text-muted-foreground">Call captions can be translated, too.</p>
+            </div>
+          )}
+          {active === 3 && (
+            <div className="rounded-[20px] border border-border/70 bg-background p-5">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-brand">Call recap</p>
+              <p className="mt-2 text-[18px] font-extrabold tracking-[-0.03em]">Friday, 6:00 PM</p>
+              <div className="mt-4 flex flex-col gap-3 text-[13px] font-semibold">
+                <p className="flex items-center gap-2"><Check size={15} className="text-success" /> Meet outside the station</p>
+                <p className="flex items-center gap-2"><Check size={15} className="text-success" /> Maya will drive</p>
+                <p className="flex items-center gap-2"><span className="size-[15px] rounded-full border border-border" /> Pick a place for dinner</p>
+              </div>
+            </div>
+          )}
+          {active === 4 && (
+            <div className="rounded-[20px] border border-border/70 bg-background p-5">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-brand">A plan everyone can answer</p>
+              <p className="mt-2 text-[18px] font-extrabold tracking-[-0.03em]">Where should we meet?</p>
+              <div className="mt-4 flex flex-col gap-3 text-[12px] font-semibold">
+                {["By the water", "The bookshop café", "Near the station"].map((choice, index) => (
+                  <div key={choice}>
+                    <div className="mb-1 flex justify-between"><span>{choice}</span><span className="tabular-nums text-muted-foreground">{[58, 29, 13][index]}%</span></div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-brand" style={{ width: `${[58, 29, 13][index]}%` }} /></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {active === 5 && (
+            <div className="flex flex-col items-center py-4 text-center">
+              <p className="text-[12px] font-bold text-muted-foreground">HOLD TO TALK</p>
+              <motion.span
+                className="relative mt-6 grid size-24 place-items-center rounded-full bg-brand text-white shadow-brand"
+                animate={!reducedMotion && isInView ? { scale: [1, 1.04, 1] } : undefined}
+                transition={!reducedMotion && isInView ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" } : undefined}
+              >
+                <Mic2 size={32} />
+              </motion.span>
+              <div className="mt-6 flex h-10 items-center gap-1" aria-hidden="true">
+                {waveform.slice(2, 18).map((height, index) => <span key={index} className="w-1 rounded-full bg-brand/80" style={{ height }} />)}
+              </div>
+              <p className="mt-3 text-[13px] font-semibold text-muted-foreground">Release to send</p>
+            </div>
+          )}
+          <p className="mt-6 max-w-[38ch] text-[13px] leading-6 text-muted-foreground">{feature.description}</p>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
 
 function FeatureShowcase() {
-  const reducedMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
 
   return (
     <section id="features" className="scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="The essentials, done right"
-            title={<>Every way to talk.<br className="hidden sm:block" /> All in one place.</>}
-            description="The little details that make a conversation feel effortless, whether you’re typing, sending a voice note, or catching up face to face."
+            eyebrow="Conversation, with a little more thought"
+            title={<>The essentials stay simple.<br className="hidden sm:block" /> The smart parts stay close.</>}
+            description="A clear place for the everyday messages, and a little help when a conversation gets complicated."
           />
         </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <FeatureCard
-            icon={MessageCircle}
-            title="Messages that land"
-            description="Real-time chat, with read ticks that tell you when it got through."
-            delay={0.02}
-          >
-            <div className="flex flex-col gap-2 pt-2">
-              <span className="rounded-2xl rounded-br-md bg-primary px-3 py-2 text-[10px] font-semibold text-primary-foreground shadow-ink">On my way ✨ <CheckCheck size={12} className="ml-1 inline text-tick" /></span>
-              <span className="ml-auto rounded-2xl rounded-bl-md bg-muted px-3 py-2 text-[10px] font-semibold">See you soon!</span>
+
+        <div className="mt-10 grid grid-cols-2 border-y border-border/70 py-5 sm:grid-cols-4">
+          {[
+            { icon: MessageCircle, label: "Real-time messages" },
+            { icon: ImageIcon, label: "Photos in context" },
+            { icon: Mic2, label: "Voice notes" },
+            { icon: Video, label: "Voice & video calls" },
+          ].map(({ icon: Icon, label }) => (
+            <div key={label} className="flex items-center gap-2.5 py-2 text-[12px] font-semibold text-muted-foreground sm:justify-center sm:text-[13px]">
+              <Icon size={16} className="shrink-0 text-brand" /> {label}
             </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={Mic2}
-            title="Voice, made easy"
-            description="Send a voice note when a message just won’t do."
-            delay={0.08}
-          >
-            <div className="flex items-center gap-2 rounded-2xl bg-muted/80 px-3 py-2">
-              <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground"><Play size={11} fill="currentColor" /></span>
-              <WaveformBars />
-              <span className="text-[9px] font-bold text-muted-foreground">0:28</span>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={ImageIcon}
-            title="Photos, in context"
-            description="Share the moments, right where the conversation is happening."
-            delay={0.14}
-          >
-            <div className="relative mt-2 h-[110px] w-[122px] overflow-hidden rounded-[19px] bg-brand-soft">
-              <Image src="/media/instant-film-poster.jpg" alt="A frame from the Instant product video" fill sizes="122px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2 py-1 text-[9px] font-bold text-white backdrop-blur">a little getaway</span>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={Video}
-            title="Calls that feel close"
-            description="Voice and video calls, straight from your chat."
-            delay={0.2}
-          >
-            <div className="mt-2 w-[128px] rounded-[22px] border border-border bg-muted/70 p-3 text-center">
-              <div className="mx-auto mb-2 grid size-12 place-items-center rounded-full bg-brand-soft text-brand"><Phone size={19} /></div>
-              <span className="text-[10px] font-extrabold">Maya</span>
-              <div className="mt-3 flex justify-center gap-2">
-                <span className="grid size-7 place-items-center rounded-full bg-success text-white"><Phone size={11} /></span>
-                <span className="grid size-7 place-items-center rounded-full bg-destructive text-white"><Phone size={11} className="rotate-[135deg]" /></span>
-              </div>
-            </div>
-          </FeatureCard>
+          ))}
         </div>
-        <Reveal className="mt-16">
-          <div className="mb-8 max-w-2xl">
-            <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.17em] text-brand">More ways to stay in the loop</p>
-            <h3 className="text-balance text-3xl font-extrabold leading-tight tracking-[-0.045em] sm:text-4xl">The smart parts are part of the conversation.</h3>
-            <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground sm:text-base">Catch up, hear clearly, understand each other, and turn good ideas into plans.</p>
-          </div>
-        </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <FeatureCard
-            icon={Sparkles}
-            title="Catch me up"
-            description="Get the moments that matter, with a shortcut to every message."
-            delay={0.02}
-          >
-            <div className="w-[132px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
-              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold"><Sparkles size={12} className="text-brand" /> While you were away</p>
-              <p className="rounded-lg bg-brand-soft/70 px-2 py-1.5 text-[9px] font-semibold leading-relaxed text-foreground">Trip’s on for Friday. <span className="text-brand">↗ message</span></p>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={AudioLines}
-            title="Cleaner voice notes"
-            description="Skip the pauses. Hear the heart of every voice note."
-            delay={0.07}
-          >
-            <div className="w-[140px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
-              <div className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-full bg-success-soft text-success"><Play size={11} fill="currentColor" /></span>
-                <WaveformBars />
-              </div>
-              <p className="mt-2 flex items-center gap-1 text-[9px] font-extrabold text-success"><Check size={11} /> Cleaned · 0:28</p>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={Globe2}
-            title="Live translation"
-            description="Share messages and call captions in the language that feels like yours."
-            delay={0.12}
-          >
-            <div className="flex w-[140px] flex-col gap-2 pt-1">
-              <span className="rounded-xl rounded-br-sm bg-primary px-2.5 py-2 text-[9px] font-semibold text-primary-foreground">See you there!</span>
-              <span className="rounded-xl rounded-bl-sm bg-brand-soft px-2.5 py-2 text-[9px] font-semibold text-foreground">¡Nos vemos allí! <span className="mt-1 block text-[8px] font-bold text-brand">Translated from English</span></span>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={ClipboardCheck}
-            title="Call recaps"
-            description="Leave every call with the plan and who’s taking care of what."
-            delay={0.02}
-          >
-            <div className="w-[136px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
-              <p className="mb-2 text-[9px] font-extrabold uppercase tracking-wider text-brand">The plan</p>
-              <p className="text-[9px] font-bold">Head out Friday at six</p>
-              <p className="mt-2 flex items-center gap-1 text-[9px] font-semibold text-muted-foreground"><Check size={11} className="text-success" /> Maya brings the keys</p>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={MapPinned}
-            title="Plan cards"
-            description="Turn the back-and-forth into one plan everyone can vote on."
-            delay={0.07}
-          >
-            <div className="w-[140px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
-              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold"><MapPinned size={12} className="text-brand" /> Goa weekend</p>
-              <p className="text-[9px] font-semibold">14–16 March</p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full w-3/4 rounded-full bg-brand" /></div>
-              <p className="mt-1.5 text-[8px] font-bold text-muted-foreground">4 friends voted</p>
-            </div>
-          </FeatureCard>
-          <FeatureCard
-            icon={Radio}
-            title="Hold to talk"
-            description="Press, talk, and let your friends hear you as you speak."
-            delay={0.12}
-          >
-            <div className="relative mr-5 mt-2 grid size-[78px] place-items-center">
-              <motion.span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-brand/25"
-                animate={reducedMotion ? undefined : { scale: [0.85, 1.2], opacity: [0.5, 0] }}
-                transition={reducedMotion ? undefined : { duration: 1.8, repeat: Infinity, ease: "easeOut" }}
-              />
-              <span className="grid size-14 place-items-center rounded-full bg-brand text-white shadow-brand"><Mic2 size={22} /></span>
-            </div>
-          </FeatureCard>
-        </div>
-        <Reveal delay={0.1} className="mt-6">
-          <div className="flex flex-col gap-4 rounded-[26px] border border-border/70 bg-card/75 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <div>
-              <p className="font-extrabold tracking-[-0.02em]">Calls connect directly</p>
-              <p className="mt-1 text-sm font-medium text-muted-foreground">The server handles call setup, not the audio between devices.</p>
-            </div>
-            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground">
-              <span className="grid size-8 place-items-center rounded-full bg-success-soft text-success"><Headphones size={15} /></span>
-              Peer-to-peer calls
+
+        <div className="mt-16 grid gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-center lg:gap-12">
+          <div>
+            <p className="text-[13px] font-semibold text-brand">Tools for the moments in between</p>
+            <h3 className="mt-3 max-w-[15ch] text-balance text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+              A busy thread, made easier to follow.
+            </h3>
+            <p className="mt-4 max-w-[42ch] text-[15px] leading-7 text-muted-foreground">
+              Choose a tool to see how it helps without pulling you out of the conversation.
+            </p>
+            <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+              {SMART_FEATURES.map((feature, index) => {
+                const Icon = feature.icon;
+                return (
+                  <button
+                    key={feature.title}
+                    type="button"
+                    aria-pressed={active === index}
+                    onClick={() => setActive(index)}
+                    className={`flex min-h-[54px] min-w-0 items-center gap-2 rounded-[13px] border px-3 py-2.5 text-left text-[12px] font-bold transition-[background-color,border-color,color] sm:text-[13px] ${
+                      active === index
+                        ? "border-brand/30 bg-brand-soft/70 text-brand"
+                        : "border-border/70 bg-card/50 text-muted-foreground hover:bg-card hover:text-foreground"
+                    }`}
+                  >
+                    <Icon size={16} className="shrink-0" />
+                    <span className="min-w-0">{feature.title}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </Reveal>
+          <SmartPreview active={active} />
+        </div>
       </div>
     </section>
   );
@@ -586,7 +511,6 @@ export function VideoPlayer({ className = "", style }) {
 
   return (
     <div className={`relative mx-auto w-full ${className}`} style={style}>
-      <div aria-hidden="true" className="absolute -inset-5 rounded-[34px] bg-brand-soft/70 blur-2xl" />
       <div
         ref={box}
         onPointerMove={wakeControls}
@@ -667,7 +591,7 @@ function VideoSection() {
             <SectionHeading
               eyebrow="A closer look"
               title={<>A better way to<br className="hidden sm:block" /> stay in the loop.</>}
-              description="See how Instant keeps conversations moving."
+              description="See how messages, calls, and thoughtful tools fit together."
             />
           </div>
         </Reveal>
@@ -685,21 +609,10 @@ function VideoSection() {
 }
 
 function FinalCallToAction({ openHref }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false });
-  const reducedMotion = useReducedMotion();
-
   return (
     <section className="px-5 pb-20 sm:px-8 md:pb-28">
       <Reveal className="mx-auto max-w-7xl">
-        <div className="instant-landing relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-border/70 px-6 py-14 text-center shadow-lift-soft sm:rounded-[42px] sm:px-12 sm:py-20">
-          <motion.div
-            ref={ref}
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-soft/60 blur-[90px]"
-            animate={!reducedMotion && isInView ? { opacity: [0.45, 0.75, 0.45], scale: [0.96, 1.05, 0.96] } : undefined}
-            transition={!reducedMotion && isInView ? { duration: 8, repeat: Infinity, ease: "easeInOut" } : undefined}
-          />
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-brand/20 bg-card px-6 py-14 text-center shadow-lift-soft sm:rounded-[42px] sm:px-12 sm:py-20">
           <div className="relative">
             <span className="mx-auto mb-6 grid size-14 place-items-center rounded-[20px] bg-primary text-primary-foreground shadow-ink"><Zap size={24} fill="currentColor" /></span>
             <h2 className="mx-auto max-w-3xl text-balance text-4xl font-extrabold leading-[1.05] tracking-[-0.055em] sm:text-5xl md:text-6xl">
@@ -730,7 +643,6 @@ function SiteFooter() {
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-muted-foreground" aria-label="Footer navigation">
           <a href="#features" className="text-muted-foreground no-underline hover:text-foreground">Features</a>
-          <Link href="/demo" className="text-muted-foreground no-underline hover:text-foreground">Product video</Link>
           <Link href="/login" className="text-muted-foreground no-underline hover:text-foreground">Login</Link>
         </nav>
         <p className="text-xs font-medium text-muted-foreground">© {new Date().getFullYear()} Instant</p>
@@ -766,7 +678,7 @@ function MarketingPage() {
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.68, delay: 0.08, ease: glide }}
-              className="max-w-[12ch] text-balance text-[clamp(3.45rem,8vw,7.15rem)] font-extrabold leading-[0.96] tracking-[-0.065em]"
+              className="max-w-[11ch] text-balance text-[clamp(3rem,7.3vw,6.6rem)] font-semibold leading-[0.96] tracking-[-0.06em]"
             >
               Everyone in the loop. <span className="text-brand">Instantly.</span>
             </motion.h1>
@@ -787,14 +699,11 @@ function MarketingPage() {
               <Link href={openHref} className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift">
                 Open Instant <ArrowUpRight size={16} />
               </Link>
-              <Link href="/demo" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/80 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
-                <Play size={14} fill="currentColor" /> Watch the product video
-              </Link>
+              <a href="#features" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/80 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
+                Explore the features <ArrowRight size={15} />
+              </a>
             </motion.div>
-            <div className="mt-9 flex items-center gap-3 text-xs font-semibold text-muted-foreground">
-              <AvatarStack />
-              <span>Good conversations, with your people.</span>
-            </div>
+            <p className="mt-6 text-xs font-semibold text-muted-foreground">For the people and moments you want to keep close.</p>
           </div>
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, x: 20, scale: 0.97 }}
@@ -809,14 +718,6 @@ function MarketingPage() {
           </a>
         </section>
 
-        <div className="border-y border-border/60 bg-card/55 py-4">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-3 px-5 text-[11px] font-bold text-muted-foreground sm:gap-x-10 sm:px-8">
-            <span className="inline-flex items-center gap-2"><MessageCircle size={14} className="text-brand" /> Real-time messages</span>
-            <span className="inline-flex items-center gap-2"><Mic2 size={14} className="text-brand" /> Voice notes</span>
-            <span className="inline-flex items-center gap-2"><Phone size={14} className="text-brand" /> Voice & video calls</span>
-            <span className="inline-flex items-center gap-2"><CheckCheck size={14} className="text-brand" /> Read ticks</span>
-          </div>
-        </div>
         <FeatureShowcase />
         <VideoSection />
         <FinalCallToAction openHref={openHref} />

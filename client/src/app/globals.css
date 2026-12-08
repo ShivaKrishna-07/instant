@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -12,8 +11,7 @@
    used sparingly, the read-tick blue, call green and red.
    ========================================================= */
 @theme {
-  /* Type: Inter everywhere, tight tracking on headings */
-  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 
   /* Radius: 12 px base, rounder pieces for bubbles, cards and sheets */
   --radius: 0.75rem;
@@ -222,10 +220,17 @@
   .instant-landing {
     background-color: var(--color-background);
     background-image:
-      radial-gradient(ellipse 52% 38% at 88% 7%, color-mix(in srgb, var(--color-brand) 17%, transparent), transparent 74%),
-      radial-gradient(ellipse 34% 48% at 0% 50%, color-mix(in srgb, var(--color-tick) 8%, transparent), transparent 76%),
-      linear-gradient(145deg, var(--color-background) 10%, color-mix(in srgb, var(--color-background) 91%, var(--color-brand) 9%) 58%, var(--color-background) 100%);
+      radial-gradient(760px 440px at 82% 0%, color-mix(in srgb, var(--color-brand) 9%, transparent), transparent 72%),
+      linear-gradient(90deg, transparent calc(100% - 1px), color-mix(in srgb, var(--color-foreground) 2%, transparent) 1px);
+    background-size: auto, 96px 100%;
     background-attachment: fixed;
+  }
+
+  .instant-landing h1,
+  .instant-landing h2,
+  .instant-landing h3 {
+    font-family: var(--font-bricolage), "DM Sans", sans-serif;
+    letter-spacing: -0.035em;
   }
 
   /* A loading block that shimmers, as the sheets in the film */

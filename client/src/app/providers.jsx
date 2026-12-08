@@ -29,8 +29,8 @@ function InnerFetch({ children }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // The landing page resolves auth without redirecting signed-out visitors.
-    if (pathname === '/' || pathname === '/demo' || pathname === '/login' || pathname === '/onboarding') return;
+    // Public pages and the chat route handle their own access and loading states.
+    if (pathname === '/' || pathname === '/chat' || pathname === '/demo' || pathname === '/login' || pathname === '/onboarding') return;
 
     const fetchUser = async () => {
       if (state?.userInfo?.id) return;
@@ -40,7 +40,6 @@ function InnerFetch({ children }) {
         if (res.data?.user) {
           dispatch({ type: reducerCases.SET_USER_INFO, userInfo: res.data.user });
           dispatch({ type: reducerCases.SET_NEW_USER, newUser: false });
-                    router.replace('/');
         }
       } catch (err) {
         // Silent fail — user not logged in or token invalid

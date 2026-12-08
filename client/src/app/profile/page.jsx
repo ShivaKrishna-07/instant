@@ -73,7 +73,7 @@ export default function ProfilePage() {
       <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="glass sticky top-0 z-40 border-b border-border/70">
         <div className="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <button onClick={() => router.push('/')} className="press w-9 h-9 flex items-center justify-center rounded-full text-ink-soft hover:bg-muted hover:text-foreground cursor-pointer">
+            <button onClick={() => router.push('/chat')} className="press w-9 h-9 flex items-center justify-center rounded-full text-ink-soft hover:bg-muted hover:text-foreground cursor-pointer">
               <ArrowLeft size={18} strokeWidth={2.4} />
             </button>
             <h1 className="text-xl font-extrabold tracking-[-0.03em]">Profile</h1>

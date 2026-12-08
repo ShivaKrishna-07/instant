@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
   ArrowDownRight,
@@ -28,11 +27,7 @@ import {
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
-import Main from "@/components/Main";
 import { useTheme } from "@/components/ThemeProvider";
-import { reducerCases } from "@/context/constants";
-import { useStateProvider } from "@/context/StateContext";
-import apiClient from "@/utils/api";
 
 const glide = [0.22, 1, 0.36, 1];
 
@@ -72,6 +67,8 @@ export function SiteHeader({ demo = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const reducedMotion = useReducedMotion();
+  const { status } = useSession();
+  const openHref = status === "authenticated" ? "/chat" : "/login";
 
   useEffect(() => {
     const updateScroll = () => setScrolled(window.scrollY > 12);
@@ -118,7 +115,7 @@ export function SiteHeader({ demo = false }) {
             Watch the film
           </Link>
           <Link
-            href="/login"
+            href={openHref}
             className="press inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-[13px] font-bold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift"
           >
             Open Instant <ArrowUpRight size={15} />
@@ -569,7 +566,7 @@ function FilmSection() {
   );
 }
 
-function FinalCallToAction() {
+function FinalCallToAction({ openHref }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false });
   const reducedMotion = useReducedMotion();
@@ -594,7 +591,7 @@ function FinalCallToAction() {
               Make room for the messages, moments, and people you care about.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/login" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift">
+              <Link href={openHref} className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift">
                 Open Instant <ArrowUpRight size={16} />
               </Link>
               <Link href="/demo" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/85 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
@@ -630,6 +627,8 @@ function SiteFooter() {
 
 function MarketingPage() {
   const reducedMotion = useReducedMotion();
+  const { status } = useSession();
+  const openHref = status === "authenticated" ? "/chat" : "/login";
 
   return (
     <div className="canvas min-h-screen overflow-hidden">
@@ -671,7 +670,7 @@ function MarketingPage() {
               transition={{ duration: 0.6, delay: 0.25, ease: glide }}
               className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
-              <Link href="/login" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift">
+              <Link href={openHref} className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift">
                 Open Instant <ArrowUpRight size={16} />
               </Link>
               <Link href="/demo" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/80 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
@@ -707,7 +706,7 @@ function MarketingPage() {
         <FeatureShowcase />
         <NextUpSection />
         <FilmSection />
-        <FinalCallToAction />
+        <FinalCallToAction openHref={openHref} />
       </main>
       <SiteFooter />
     </div>
@@ -715,75 +714,13 @@ function MarketingPage() {
 }
 
 export default function LandingPage() {
-  const [{ userInfo }, dispatch] = useStateProvider();
-  const { status } = useSession();
-  const router = useRouter();
-  const [authState, setAuthState] = useState("checking");
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    if (status !== "authenticated" || userInfo?.id) return undefined;
-
-    let active = true;
-    apiClient.get("/auth/get-user")
-      .then((response) => {
-        if (!active) return;
-        if (!response?.data?.user?.id) {
-          setAuthState("error");
-          return;
-        }
-        dispatch({ type: reducerCases.SET_USER_INFO, userInfo: response.data.user });
-      })
-      .catch((error) => {
-        if (!active) return;
-        console.error("Could not load the signed-in Instant user.", error);
-        setAuthState("error");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [attempt, dispatch, status, userInfo?.id]);
-
-  if (userInfo?.id) return <Main />;
-  if (status === "unauthenticated") return <MarketingPage />;
-
-  if (authState === "error") {
-    return (
-      <main className="canvas grid min-h-svh place-items-center px-6">
-        <div className="max-w-md rounded-[28px] border border-border bg-card p-8 text-center shadow-lift-soft">
-          <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-destructive/10 text-destructive"><MessageCircle size={21} /></div>
-          <h1 className="mt-5 text-2xl font-extrabold tracking-[-0.04em]">We couldn’t open Instant.</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Check your connection and try again. Your conversations will be right here.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setAuthState("checking");
-              setAttempt((value) => value + 1);
-            }}
-            className="press mt-6 rounded-full bg-primary px-5 py-3 text-sm font-extrabold text-primary-foreground shadow-ink"
-          >
-            Try again
-          </button>
-          <button type="button" onClick={() => router.push("/login")} className="mt-4 block w-full text-sm font-bold text-muted-foreground hover:text-foreground">
-            Return to sign in
-          </button>
-        </div>
-      </main>
-    );
-  }
-
-  return (
-    <main className="canvas grid min-h-svh place-items-center" aria-label="Loading Instant">
-      <div className="flex items-center gap-3 rounded-full border border-border/60 bg-card/75 px-5 py-3 shadow-card">
-        <span className="size-2 animate-pulse rounded-full bg-brand motion-reduce:animate-none" />
-        <span className="text-sm font-bold text-muted-foreground">Getting everything ready…</span>
-      </div>
-    </main>
-  );
+  return <MarketingPage />;
 }
 
 export function DemoPage() {
+  const { status } = useSession();
+  const openHref = status === "authenticated" ? "/chat" : "/login";
+
   return (
     <div className="canvas flex min-h-svh flex-col">
       <SiteHeader demo />
@@ -797,7 +734,7 @@ export function DemoPage() {
           style={{ width: "min(100%, calc((100svh - 250px) * 16 / 9))" }}
         />
         <div className="flex flex-wrap justify-center gap-3 pt-1">
-          <Link href="/login" className="press inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-extrabold text-primary-foreground no-underline shadow-ink">
+          <Link href={openHref} className="press inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-extrabold text-primary-foreground no-underline shadow-ink">
             Open Instant <ArrowUpRight size={15} />
           </Link>
           <Link href="/#features" className="press inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-extrabold text-foreground no-underline shadow-card">

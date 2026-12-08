@@ -25,6 +25,7 @@ export default function LoginPage() {
   // Handle user registration/check after successful auth
   useEffect(() => {
     if (status === "authenticated" && session?.user) {
+      setLoading(true);
       handleUserCheck(session.user);
     }
   }, [status, session]);
@@ -42,7 +43,7 @@ export default function LoginPage() {
           type: reducerCases.SET_USER_INFO,
           userInfo: res.data.user,
         });
-        router.replace("/");
+        router.replace("/chat");
       } else {
         console.log("New user, redirecting to onboarding");
         dispatch({ type: reducerCases.SET_NEW_USER, newUser: true });

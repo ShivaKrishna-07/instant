@@ -4,7 +4,7 @@ This is the full plan for Instant's landing page and its `/demo` page. Any devel
 
 ## Current landing-page scope
 
-The original blueprint below describes a full 12-section experience. The current implementation intentionally keeps the page focused, per the owner's request: a live-chat hero, a compact product showcase, a clearly labelled "in the works" preview, the film, and a final call to action. The `/demo` route remains a public, viewport-fitted film page. Keep future changes within this shorter section count unless the owner asks to expand it; roadmap ideas must remain clearly marked as not yet available.
+The original blueprint below describes a full 12-section experience. The current implementation intentionally keeps the page focused, per the owner's request: a live-chat hero, a compact product showcase, a clearly labelled "in the works" preview, the film, and a final call to action. `/` is always the public landing page, `/chat` is the signed-in chat, and `/demo` is a public, viewport-fitted film page. Existing signed-in users are sent straight to `/chat`; new users still complete `/onboarding`. Keep future changes within this shorter section count unless the owner asks to expand it; roadmap ideas must remain clearly marked as not yet available.
 
 The bar is high: a landing page that looks designed by a top product studio, not a template. Every section has a live, animated piece of the product instead of a screenshot.
 
@@ -203,17 +203,15 @@ The link to share. It has one job: play the film.
 
 ## 7. Routing (don't break the app)
 
-- `/` is the chat app today. Read `client/src/app/page.js` and the auth flow (login at `/login`, onboarding at `/onboarding`). Then:
-  - show the **landing to signed-out visitors** at `/`;
-  - keep the **chat app for signed-in users** at `/`.
-
-  If that check is client-side, render a neutral loader first so there's no flash. Alternatively, move the landing to `/` and the app to `/chat`, but only if every redirect, link and socket flow is updated with it. Prefer the first option.
+- `/` always shows the public landing page, whether signed in or signed out.
+- `/chat` contains the chat app and requires a signed-in user. Send signed-out visitors to `/login`.
+- `/login` sends existing signed-in users to `/chat`; new users continue through `/onboarding`, which sends them to `/chat` when setup is complete.
 - `/demo` is public and never redirects.
-- "Open Instant" goes to `/login` when signed out, and to the app when signed in.
+- "Open Instant" goes to `/login` when signed out and directly to `/chat` when signed in.
 
 ## 8. Done when
 
-- Every section above is built, with its live mockup animating in view and paused off screen.
+- The current short scope is complete: hero, product showcase, "in the works" preview, film, final call to action, and footer. The longer section-by-section blueprint above is optional future work unless requested.
 - It works at 375px, 768px, 1366px and 1920px, in light and dark mode, with reduced motion on and off.
 - `/demo` shows the whole video centred with no scrolling at the sizes in §6.
 - Lighthouse performance is 90+ on desktop, with no layout shift from mockups or the video.

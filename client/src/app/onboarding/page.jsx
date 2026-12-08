@@ -63,7 +63,7 @@ export default function OnboardingPage() {
         dispatch({ type: "SET_USER_INFO", userInfo: res.data.user });
         dispatch({ type: "SET_NEW_USER", newUser: false });
         toast("Profile created successfully!");
-        router.push("/");
+        router.push("/chat");
       }
     } catch (error) {
       console.error("Onboarding error:", error);

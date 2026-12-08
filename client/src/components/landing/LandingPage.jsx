@@ -468,6 +468,25 @@ export function VideoPlayer({ className = "", style }) {
   const showControls = !playing || awake;
 
   useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+
+    const syncDuration = () => {
+      if (Number.isFinite(element.duration) && element.duration > 0) {
+        setDuration(element.duration);
+      }
+    };
+
+    syncDuration();
+    element.addEventListener("loadedmetadata", syncDuration);
+    element.addEventListener("durationchange", syncDuration);
+    return () => {
+      element.removeEventListener("loadedmetadata", syncDuration);
+      element.removeEventListener("durationchange", syncDuration);
+    };
+  }, []);
+
+  useEffect(() => {
     const onFullscreenChange = () => setFull(document.fullscreenElement === box.current);
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
@@ -531,8 +550,13 @@ export function VideoPlayer({ className = "", style }) {
             wakeControls();
           }}
           onPause={() => setPlaying(false)}
-          onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
-          onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+          onTimeUpdate={(event) => {
+            const element = event.currentTarget;
+            if (Number.isFinite(element.duration) && element.duration > 0) {
+              setDuration(element.duration);
+            }
+            setTime(element.currentTime);
+          }}
           onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
         >
           <source src="/media/instant-film.mp4" type="video/mp4" />

@@ -219,6 +219,15 @@
     background-size: 100% 100%, 100% 100%, 28px 28px;
   }
 
+  .instant-landing {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(ellipse 52% 38% at 88% 7%, color-mix(in srgb, var(--color-brand) 17%, transparent), transparent 74%),
+      radial-gradient(ellipse 34% 48% at 0% 50%, color-mix(in srgb, var(--color-tick) 8%, transparent), transparent 76%),
+      linear-gradient(145deg, var(--color-background) 10%, color-mix(in srgb, var(--color-background) 91%, var(--color-brand) 9%) 58%, var(--color-background) 100%);
+    background-attachment: fixed;
+  }
+
   /* A loading block that shimmers, as the sheets in the film */
   .shimmer {
     position: relative;

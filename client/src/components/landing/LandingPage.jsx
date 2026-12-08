@@ -67,7 +67,7 @@ export function SiteHeader({ demo = false }) {
 
   const links = [
     { href: demo ? "/#features" : "#features", label: "Features" },
-    { href: demo ? "/#film" : "#film", label: "The film" },
+    { href: demo ? "/#video" : "#video", label: "Product video" },
   ];
 
   return (
@@ -99,7 +99,7 @@ export function SiteHeader({ demo = false }) {
             className="hidden items-center gap-2 rounded-full px-3 py-2 text-[13px] font-bold text-foreground no-underline transition hover:bg-muted sm:flex"
           >
             <Play size={14} fill="currentColor" />
-            Watch the film
+            Product video
           </Link>
           <Link
             href={openHref}
@@ -143,7 +143,7 @@ export function SiteHeader({ demo = false }) {
               onClick={() => setMenuOpen(false)}
               className="rounded-xl px-4 py-3 text-sm font-bold text-foreground no-underline hover:bg-muted"
             >
-              Watch the film
+              Product video
             </Link>
           </motion.nav>
         )}
@@ -415,7 +415,7 @@ function FeatureShowcase() {
             delay={0.14}
           >
             <div className="relative mt-2 h-[110px] w-[122px] overflow-hidden rounded-[19px] bg-brand-soft">
-              <Image src="/media/instant-film-poster.jpg" alt="A frame from the Instant film" fill sizes="122px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src="/media/instant-film-poster.jpg" alt="A frame from the Instant product video" fill sizes="122px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <span className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2 py-1 text-[9px] font-bold text-white backdrop-blur">a little getaway</span>
             </div>
           </FeatureCard>
@@ -543,7 +543,7 @@ function clock(seconds) {
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
 }
 
-export function FilmPlayer({ className = "", style }) {
+export function VideoPlayer({ className = "", style }) {
   const box = useRef(null);
   const video = useRef(null);
   const hideTimer = useRef(null);
@@ -576,7 +576,7 @@ export function FilmPlayer({ className = "", style }) {
     const element = video.current;
     if (!element) return;
     if (element.paused) {
-      element.play().catch((error) => console.error("Could not play the Instant film.", error));
+      element.play().catch((error) => console.error("Could not play the Instant video.", error));
     } else {
       element.pause();
     }
@@ -613,7 +613,7 @@ export function FilmPlayer({ className = "", style }) {
           playsInline
           preload="metadata"
           poster="/media/instant-film-poster.jpg"
-          aria-label="Instant product film"
+          aria-label="Instant product video"
           onClick={togglePlayback}
           onPlay={() => {
             setPlaying(true);
@@ -632,17 +632,21 @@ export function FilmPlayer({ className = "", style }) {
           <button
             type="button"
             onClick={togglePlayback}
-            aria-label={started ? "Resume film" : "Play film"}
+            aria-label={started ? "Resume video" : "Play video"}
             className="absolute inset-0 grid place-items-center bg-black/5 transition-colors hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
           >
-            <span className="relative grid size-16 place-items-center rounded-full bg-white text-black shadow-lift transition-transform duration-300 group-hover:scale-110 sm:size-20">
-              {!started && <span className="absolute inset-0 animate-ping rounded-full bg-white/50 [animation-duration:2.2s] motion-reduce:animate-none" />}
+            <span className="relative grid size-16 place-items-center rounded-[24px] bg-brand text-brand-foreground shadow-brand transition-transform duration-300 group-hover:scale-110 sm:size-20">
+              {!started && <span className="absolute inset-0 animate-ping rounded-[24px] bg-brand/40 [animation-duration:2.2s] motion-reduce:animate-none" />}
               <Play size={26} fill="currentColor" className="relative ml-1" />
             </span>
           </button>
         )}
         {started && (
-          <div className={`absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-2 pt-12 transition-opacity duration-200 sm:px-5 sm:pb-4 ${showControls ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+          <div className={`absolute bottom-3 left-1/2 flex w-[min(94%,580px)] -translate-x-1/2 items-center gap-2 rounded-[20px] border border-border/70 bg-card/90 p-2.5 text-foreground shadow-lift-soft backdrop-blur-xl transition-opacity duration-200 sm:bottom-5 sm:gap-3 sm:p-3 ${showControls ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+            <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause video" : "Play video"} className="press grid size-10 shrink-0 place-items-center rounded-[14px] bg-brand text-brand-foreground shadow-brand transition hover:brightness-110">
+              {playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
+            </button>
+            <span className="min-w-[72px] text-center text-[11px] font-bold tabular-nums text-muted-foreground">{clock(time)} <span className="text-faint">/</span> {clock(duration)}</span>
             <input
               type="range"
               min={0}
@@ -650,21 +654,15 @@ export function FilmPlayer({ className = "", style }) {
               step={0.05}
               value={time}
               onChange={(event) => seek(Number(event.target.value))}
-              aria-label="Seek film"
-              className="h-1 w-full cursor-pointer accent-white"
+              aria-label="Seek video"
+              className="h-1.5 min-w-0 flex-1 cursor-pointer accent-brand"
             />
-            <div className="flex items-center gap-1">
-              <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause film" : "Play film"} className="press grid size-9 place-items-center rounded-lg text-white transition hover:bg-white/15">
-                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
-              </button>
-              <button type="button" onClick={() => { if (video.current) video.current.muted = !video.current.muted; }} aria-label={muted ? "Turn sound on" : "Mute film"} className="press grid size-9 place-items-center rounded-lg text-white transition hover:bg-white/15">
-                {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-              </button>
-              <span className="px-1.5 text-xs font-semibold tabular-nums text-white">{clock(time)} / {clock(duration)}</span>
-              <button type="button" onClick={toggleFullscreen} aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} className="press ml-auto grid size-9 place-items-center rounded-lg text-white transition hover:bg-white/15">
-                {full ? <Minimize size={18} /> : <Maximize size={18} />}
-              </button>
-            </div>
+            <button type="button" onClick={() => { if (video.current) video.current.muted = !video.current.muted; }} aria-label={muted ? "Turn sound on" : "Mute video"} className="press grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground">
+              {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            </button>
+            <button type="button" onClick={toggleFullscreen} aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} className="press grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground">
+              {full ? <Minimize size={17} /> : <Maximize size={17} />}
+            </button>
           </div>
         )}
       </div>
@@ -672,21 +670,21 @@ export function FilmPlayer({ className = "", style }) {
   );
 }
 
-function FilmSection() {
+function VideoSection() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section id="film" className="scroll-mt-24 py-24 md:py-32">
+    <section id="video" className="scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <SectionHeading
-              eyebrow="See it in 70 seconds"
+              eyebrow="A closer look"
               title={<>A better way to<br className="hidden sm:block" /> stay in the loop.</>}
-              description="A quick look at the conversations Instant is made for."
+              description="See how Instant keeps conversations moving."
             />
             <Link href="/demo" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
-              Watch the film <ArrowRight size={16} />
+              Watch the product video <ArrowRight size={16} />
             </Link>
           </div>
         </Reveal>
@@ -696,7 +694,7 @@ function FilmSection() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: glide }}
         >
-          <FilmPlayer />
+          <VideoPlayer />
         </motion.div>
       </div>
     </section>
@@ -711,7 +709,7 @@ function FinalCallToAction({ openHref }) {
   return (
     <section className="px-5 pb-20 sm:px-8 md:pb-28">
       <Reveal className="mx-auto max-w-7xl">
-        <div className="canvas relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-border/70 px-6 py-14 text-center shadow-lift-soft sm:rounded-[42px] sm:px-12 sm:py-20">
+        <div className="instant-landing relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-border/70 px-6 py-14 text-center shadow-lift-soft sm:rounded-[42px] sm:px-12 sm:py-20">
           <motion.div
             ref={ref}
             aria-hidden="true"
@@ -732,7 +730,7 @@ function FinalCallToAction({ openHref }) {
                 Open Instant <ArrowUpRight size={16} />
               </Link>
               <Link href="/demo" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/85 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
-                <Play size={14} fill="currentColor" /> Watch the film
+                <Play size={14} fill="currentColor" /> Product video
               </Link>
             </div>
           </div>
@@ -752,7 +750,7 @@ function SiteFooter() {
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-muted-foreground" aria-label="Footer navigation">
           <a href="#features" className="text-muted-foreground no-underline hover:text-foreground">Features</a>
-          <Link href="/demo" className="text-muted-foreground no-underline hover:text-foreground">The film</Link>
+          <Link href="/demo" className="text-muted-foreground no-underline hover:text-foreground">Product video</Link>
           <Link href="/login" className="text-muted-foreground no-underline hover:text-foreground">Login</Link>
         </nav>
         <p className="text-xs font-medium text-muted-foreground">© {new Date().getFullYear()} Instant</p>
@@ -767,7 +765,7 @@ function MarketingPage() {
   const openHref = status === "unauthenticated" ? "/login" : "/chat";
 
   return (
-    <div className="canvas min-h-screen overflow-hidden">
+    <div className="instant-landing min-h-screen overflow-hidden">
       <SiteHeader />
       <main>
         <section className="relative mx-auto grid min-h-[calc(100svh-68px)] max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 md:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
@@ -810,7 +808,7 @@ function MarketingPage() {
                 Open Instant <ArrowUpRight size={16} />
               </Link>
               <Link href="/demo" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/80 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
-                <Play size={14} fill="currentColor" /> Watch the 70-second film
+                <Play size={14} fill="currentColor" /> Watch the product video
               </Link>
             </motion.div>
             <div className="mt-9 flex items-center gap-3 text-xs font-semibold text-muted-foreground">
@@ -840,7 +838,7 @@ function MarketingPage() {
           </div>
         </div>
         <FeatureShowcase />
-        <FilmSection />
+        <VideoSection />
         <FinalCallToAction openHref={openHref} />
       </main>
       <SiteFooter />
@@ -857,14 +855,14 @@ export function DemoPage() {
   const openHref = status === "unauthenticated" ? "/login" : "/chat";
 
   return (
-    <div className="canvas flex min-h-svh flex-col">
+    <div className="instant-landing flex min-h-svh flex-col">
       <SiteHeader demo />
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-4 px-5 py-5 sm:gap-5 sm:px-8">
         <div className="text-center">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-brand sm:text-[11px]">Instant in 70 seconds</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-brand sm:text-[11px]">A closer look at Instant</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.05em] sm:text-4xl">Everyone in the loop.</h1>
         </div>
-        <FilmPlayer
+        <VideoPlayer
           className="max-w-full"
           style={{ width: "min(100%, calc((100svh - 250px) * 16 / 9))" }}
         />

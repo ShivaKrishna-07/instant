@@ -95,13 +95,6 @@ export function SiteHeader({ demo = false }) {
 
         <div className="flex items-center gap-2.5">
           <Link
-            href="/demo"
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-[13px] font-bold text-foreground no-underline transition hover:bg-muted sm:flex"
-          >
-            <Play size={14} fill="currentColor" />
-            Product video
-          </Link>
-          <Link
             href={openHref}
             className="press inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-[13px] font-bold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift"
           >
@@ -138,13 +131,6 @@ export function SiteHeader({ demo = false }) {
                 {link.label}
               </a>
             ))}
-            <Link
-              href="/demo"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-4 py-3 text-sm font-bold text-foreground no-underline hover:bg-muted"
-            >
-              Product video
-            </Link>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -683,9 +669,6 @@ function VideoSection() {
               title={<>A better way to<br className="hidden sm:block" /> stay in the loop.</>}
               description="See how Instant keeps conversations moving."
             />
-            <Link href="/demo" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
-              Watch the product video <ArrowRight size={16} />
-            </Link>
           </div>
         </Reveal>
         <motion.div
@@ -728,9 +711,6 @@ function FinalCallToAction({ openHref }) {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href={openHref} className="press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-extrabold text-primary-foreground no-underline shadow-ink transition hover:-translate-y-0.5 hover:shadow-lift">
                 Open Instant <ArrowUpRight size={16} />
-              </Link>
-              <Link href="/demo" className="press inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-card/85 px-6 text-sm font-extrabold text-foreground no-underline shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft">
-                <Play size={14} fill="currentColor" /> Product video
               </Link>
             </div>
           </div>

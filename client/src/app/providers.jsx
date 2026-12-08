@@ -29,8 +29,8 @@ function InnerFetch({ children }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Skip fetch on login and onboarding pages
-    if (pathname === '/login' || pathname === '/onboarding') return;
+    // The landing page resolves auth without redirecting signed-out visitors.
+    if (pathname === '/' || pathname === '/demo' || pathname === '/login' || pathname === '/onboarding') return;
 
     const fetchUser = async () => {
       if (state?.userInfo?.id) return;

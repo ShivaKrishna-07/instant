@@ -1,10 +1,5 @@
-import Main from "@/components/Main";
-import Image from "next/image";
+import LandingPage from "@/components/landing/LandingPage";
 
 export default function Home() {
-  return (
-    <div>
-      <Main />
-    </div>
-  );
+  return <LandingPage />;
 }

@@ -2,6 +2,10 @@
 
 This is the full plan for Instant's landing page and its `/demo` page. Any developer or AI agent should be able to build it from this file alone. Both pages live **inside this app** (`client/`), in the same Next.js project and deploy. Nothing goes in a separate repo.
 
+## Current landing-page scope
+
+The original blueprint below describes a full 12-section experience. The current implementation intentionally keeps the page focused, per the owner's request: a live-chat hero, a compact product showcase, a clearly labelled "in the works" preview, the film, and a final call to action. The `/demo` route remains a public, viewport-fitted film page. Keep future changes within this shorter section count unless the owner asks to expand it; roadmap ideas must remain clearly marked as not yet available.
+
 The bar is high: a landing page that looks designed by a top product studio, not a template. Every section has a live, animated piece of the product instead of a screenshot.
 
 ## 1. What's already here

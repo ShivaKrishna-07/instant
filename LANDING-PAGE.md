@@ -4,7 +4,7 @@ This is the full plan for Instant's landing page and its `/demo` page. Any devel
 
 ## Current landing-page scope
 
-The original blueprint below describes a full 12-section experience. The current implementation intentionally keeps the page focused, per the owner's request: a live-chat hero, a compact product showcase, a clearly labelled "in the works" preview, the film, and a final call to action. `/` is always the public landing page, `/chat` is the signed-in chat, and `/demo` is a public, viewport-fitted film page. Existing signed-in users are sent straight to `/chat`; new users still complete `/onboarding`. Keep future changes within this shorter section count unless the owner asks to expand it; roadmap ideas must remain clearly marked as not yet available.
+The original blueprint below describes a full 12-section experience. The current implementation intentionally keeps the page focused: a live-chat hero, one compact product showcase with the messaging basics and smart features, the film, and a final call to action. `/` is always the public landing page, `/chat` is the signed-in chat, and `/demo` is a public, viewport-fitted film page. Existing signed-in users are sent straight to `/chat`; new users still complete `/onboarding`. Keep future changes within this shorter section count unless the owner asks to expand it.
 
 The bar is high: a landing page that looks designed by a top product studio, not a template. Every section has a live, animated piece of the product instead of a screenshot.
 

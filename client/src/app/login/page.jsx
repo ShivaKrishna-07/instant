@@ -10,7 +10,6 @@ import { useStateProvider } from "@/context/StateContext";
 import { reducerCases } from "@/context/constants";
 import apiClient from "@/utils/api";
 import { motion } from "framer-motion";
-import ThemeToggle from "@/components/ThemeToggle";
 import Logo from "@/components/Logo";
 import LoginVisual from "@/components/LoginVisual";
 import { Button } from "@/components/ui/button";
@@ -92,11 +91,6 @@ export default function LoginPage() {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="w-full lg:w-1/2 flex flex-col items-center justify-center p-8 lg:p-16 relative bg-card lg:rounded-card lg:shadow-lift-soft"
       >
-        {/* Theme toggle */}
-        <div className="absolute top-5 right-5">
-          <ThemeToggle />
-        </div>
-
         <div className="w-full max-w-md space-y-9">
           {/* Logo */}
           <div className="flex justify-center lg:justify-start">

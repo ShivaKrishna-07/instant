@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const theme = localStorage.getItem('instant-theme') || 'light';
+                const theme = localStorage.getItem('instant-theme') || 'dark';
                 document.documentElement.classList.add(theme);
               } catch (e) {}
             `,

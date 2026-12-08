@@ -11,23 +11,28 @@ import {
   Check,
   CheckCheck,
   ChevronDown,
+  ClipboardCheck,
   Globe2,
   Headphones,
   Image as ImageIcon,
+  Maximize,
+  Minimize,
   MessageCircle,
   Mic2,
-  Moon,
+  MapPinned,
+  Pause,
   Phone,
   Play,
+  Radio,
   Sparkles,
-  Sun,
   Video,
+  Volume2,
+  VolumeX,
   Zap,
 } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
-import { useTheme } from "@/components/ThemeProvider";
 
 const glide = [0.22, 1, 0.36, 1];
 
@@ -47,28 +52,12 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
-function ThemeButton() {
-  const { theme, setTheme } = useTheme();
-  const Icon = theme === "dark" ? Sun : Moon;
-
-  return (
-    <button
-      type="button"
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="press grid size-10 place-items-center rounded-full border border-border bg-card/80 text-foreground shadow-card transition hover:-translate-y-0.5 hover:shadow-lift-soft"
-    >
-      <Icon size={17} />
-    </button>
-  );
-}
-
 export function SiteHeader({ demo = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const { status } = useSession();
-  const openHref = status === "authenticated" ? "/chat" : "/login";
+  const openHref = status === "unauthenticated" ? "/login" : "/chat";
 
   useEffect(() => {
     const updateScroll = () => setScrolled(window.scrollY > 12);
@@ -77,8 +66,7 @@ export function SiteHeader({ demo = false }) {
   }, []);
 
   const links = [
-    { href: demo ? "/#features" : "#features", label: "The essentials" },
-    { href: demo ? "/#up-next" : "#up-next", label: "What’s next" },
+    { href: demo ? "/#features" : "#features", label: "Features" },
     { href: demo ? "/#film" : "#film", label: "The film" },
   ];
 
@@ -106,7 +94,6 @@ export function SiteHeader({ demo = false }) {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <ThemeButton />
           <Link
             href="/demo"
             className="hidden items-center gap-2 rounded-full px-3 py-2 text-[13px] font-bold text-foreground no-underline transition hover:bg-muted sm:flex"
@@ -385,6 +372,8 @@ function WaveformBars() {
 }
 
 function FeatureShowcase() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section id="features" className="scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -446,6 +435,92 @@ function FeatureShowcase() {
             </div>
           </FeatureCard>
         </div>
+        <Reveal className="mt-16">
+          <div className="mb-8 max-w-2xl">
+            <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.17em] text-brand">More ways to stay in the loop</p>
+            <h3 className="text-balance text-3xl font-extrabold leading-tight tracking-[-0.045em] sm:text-4xl">The smart parts are part of the conversation.</h3>
+            <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground sm:text-base">Catch up, hear clearly, understand each other, and turn good ideas into plans.</p>
+          </div>
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <FeatureCard
+            icon={Sparkles}
+            title="Catch me up"
+            description="Get the moments that matter, with a shortcut to every message."
+            delay={0.02}
+          >
+            <div className="w-[132px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
+              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold"><Sparkles size={12} className="text-brand" /> While you were away</p>
+              <p className="rounded-lg bg-brand-soft/70 px-2 py-1.5 text-[9px] font-semibold leading-relaxed text-foreground">Trip’s on for Friday. <span className="text-brand">↗ message</span></p>
+            </div>
+          </FeatureCard>
+          <FeatureCard
+            icon={AudioLines}
+            title="Cleaner voice notes"
+            description="Skip the pauses. Hear the heart of every voice note."
+            delay={0.07}
+          >
+            <div className="w-[140px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
+              <div className="flex items-center gap-2">
+                <span className="grid size-7 place-items-center rounded-full bg-success-soft text-success"><Play size={11} fill="currentColor" /></span>
+                <WaveformBars />
+              </div>
+              <p className="mt-2 flex items-center gap-1 text-[9px] font-extrabold text-success"><Check size={11} /> Cleaned · 0:28</p>
+            </div>
+          </FeatureCard>
+          <FeatureCard
+            icon={Globe2}
+            title="Live translation"
+            description="Share messages and call captions in the language that feels like yours."
+            delay={0.12}
+          >
+            <div className="flex w-[140px] flex-col gap-2 pt-1">
+              <span className="rounded-xl rounded-br-sm bg-primary px-2.5 py-2 text-[9px] font-semibold text-primary-foreground">See you there!</span>
+              <span className="rounded-xl rounded-bl-sm bg-brand-soft px-2.5 py-2 text-[9px] font-semibold text-foreground">¡Nos vemos allí! <span className="mt-1 block text-[8px] font-bold text-brand">Translated from English</span></span>
+            </div>
+          </FeatureCard>
+          <FeatureCard
+            icon={ClipboardCheck}
+            title="Call recaps"
+            description="Leave every call with the plan and who’s taking care of what."
+            delay={0.02}
+          >
+            <div className="w-[136px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
+              <p className="mb-2 text-[9px] font-extrabold uppercase tracking-wider text-brand">The plan</p>
+              <p className="text-[9px] font-bold">Head out Friday at six</p>
+              <p className="mt-2 flex items-center gap-1 text-[9px] font-semibold text-muted-foreground"><Check size={11} className="text-success" /> Maya brings the keys</p>
+            </div>
+          </FeatureCard>
+          <FeatureCard
+            icon={MapPinned}
+            title="Plan cards"
+            description="Turn the back-and-forth into one plan everyone can vote on."
+            delay={0.07}
+          >
+            <div className="w-[140px] rounded-[17px] border border-border/70 bg-card p-3 shadow-card">
+              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold"><MapPinned size={12} className="text-brand" /> Goa weekend</p>
+              <p className="text-[9px] font-semibold">14–16 March</p>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full w-3/4 rounded-full bg-brand" /></div>
+              <p className="mt-1.5 text-[8px] font-bold text-muted-foreground">4 friends voted</p>
+            </div>
+          </FeatureCard>
+          <FeatureCard
+            icon={Radio}
+            title="Hold to talk"
+            description="Press, talk, and let your friends hear you as you speak."
+            delay={0.12}
+          >
+            <div className="relative mr-5 mt-2 grid size-[78px] place-items-center">
+              <motion.span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-brand/25"
+                animate={reducedMotion ? undefined : { scale: [0.85, 1.2], opacity: [0.5, 0] }}
+                transition={reducedMotion ? undefined : { duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+              />
+              <span className="grid size-14 place-items-center rounded-full bg-brand text-white shadow-brand"><Mic2 size={22} /></span>
+            </div>
+          </FeatureCard>
+        </div>
         <Reveal delay={0.1} className="mt-6">
           <div className="flex flex-col gap-4 rounded-[26px] border border-border/70 bg-card/75 p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <div>
@@ -463,73 +538,135 @@ function FeatureShowcase() {
   );
 }
 
-function NextUpSection() {
-  const ideas = [
-    { icon: Sparkles, title: "Catch me up", text: "Turn a busy chat into the few things worth knowing." },
-    { icon: AudioLines, title: "Cleaner voice notes", text: "Spend less time listening for the part that matters." },
-    { icon: Globe2, title: "Live translation", text: "Make different languages feel like no distance at all." },
-  ];
-
-  return (
-    <section id="up-next" className="scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <Reveal>
-          <SectionHeading
-            eyebrow="And the chat keeps getting smarter"
-            title={<>Less catching up.<br />More being there.</>}
-            description="We’re exploring thoughtful ways to make the busy parts of group chat feel lighter. These are in the works—not features you can use just yet."
-          />
-          <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand-soft/70 px-4 py-2 text-xs font-extrabold text-brand">
-            <Sparkles size={14} /> A little more thoughtful, every day
-          </p>
-        </Reveal>
-        <div className="grid gap-3">
-          {ideas.map(({ icon: Icon, title, text }, index) => (
-            <Reveal key={title} delay={index * 0.08}>
-              <motion.article
-                whileHover={{ x: 4 }}
-                transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                className="flex items-center gap-4 rounded-[24px] border border-border/70 bg-card p-5 shadow-card sm:p-6"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-[17px] bg-brand-soft text-brand"><Icon size={21} /></span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-extrabold tracking-[-0.025em]">{title}</h3>
-                    <span className="rounded-full bg-muted px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">In the works</span>
-                  </div>
-                  <p className="mt-1 text-sm font-medium leading-6 text-muted-foreground">{text}</p>
-                </div>
-                <ArrowUpRight size={17} className="hidden text-faint sm:block" />
-              </motion.article>
-            </Reveal>
-          ))}
-          <Reveal delay={0.25}>
-            <p className="px-2 pt-2 text-xs font-semibold leading-6 text-muted-foreground">
-              Also on our minds: call recaps, plan cards, and hold-to-talk.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
+function clock(seconds) {
+  const value = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
+  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
 }
 
 export function FilmPlayer({ className = "", style }) {
+  const box = useRef(null);
+  const video = useRef(null);
+  const hideTimer = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [full, setFull] = useState(false);
+  const [awake, setAwake] = useState(true);
+  const showControls = !playing || awake;
+
+  useEffect(() => {
+    const onFullscreenChange = () => setFull(document.fullscreenElement === box.current);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
+  useEffect(() => () => {
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+  }, []);
+
+  function wakeControls() {
+    setAwake(true);
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    hideTimer.current = window.setTimeout(() => setAwake(false), 2500);
+  }
+
+  function togglePlayback() {
+    const element = video.current;
+    if (!element) return;
+    if (element.paused) {
+      element.play().catch((error) => console.error("Could not play the Instant film.", error));
+    } else {
+      element.pause();
+    }
+  }
+
+  function seek(value) {
+    const element = video.current;
+    if (!element) return;
+    const nextTime = Math.max(0, Math.min(duration || element.duration || 0, value));
+    element.currentTime = nextTime;
+    setTime(nextTime);
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch((error) => console.error("Could not exit fullscreen.", error));
+    } else if (box.current?.requestFullscreen) {
+      box.current.requestFullscreen().catch((error) => console.error("Could not enter fullscreen.", error));
+    }
+  }
+
   return (
     <div className={`relative mx-auto w-full ${className}`} style={style}>
       <div aria-hidden="true" className="absolute -inset-5 rounded-[34px] bg-brand-soft/70 blur-2xl" />
-      <div className="relative overflow-hidden rounded-[24px] border border-border/70 bg-card p-1.5 shadow-lift sm:rounded-[30px] sm:p-2">
+      <div
+        ref={box}
+        onPointerMove={wakeControls}
+        onPointerLeave={() => setAwake(false)}
+        className={`group relative overflow-hidden rounded-[24px] border border-border/70 bg-black shadow-lift sm:rounded-[30px] ${full ? "grid place-items-center" : ""}`}
+      >
         <video
-          className="aspect-video w-full rounded-[18px] bg-black object-contain sm:rounded-[23px]"
-          controls
+          ref={video}
+          className={`w-full rounded-[18px] bg-black object-contain sm:rounded-[23px] ${full ? "h-full" : "aspect-video"}`}
           playsInline
           preload="metadata"
           poster="/media/instant-film-poster.jpg"
           aria-label="Instant product film"
+          onClick={togglePlayback}
+          onPlay={() => {
+            setPlaying(true);
+            setStarted(true);
+            wakeControls();
+          }}
+          onPause={() => setPlaying(false)}
+          onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+          onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+          onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
         >
           <source src="/media/instant-film.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
+        {!playing && (
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={started ? "Resume film" : "Play film"}
+            className="absolute inset-0 grid place-items-center bg-black/5 transition-colors hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+          >
+            <span className="relative grid size-16 place-items-center rounded-full bg-white text-black shadow-lift transition-transform duration-300 group-hover:scale-110 sm:size-20">
+              {!started && <span className="absolute inset-0 animate-ping rounded-full bg-white/50 [animation-duration:2.2s] motion-reduce:animate-none" />}
+              <Play size={26} fill="currentColor" className="relative ml-1" />
+            </span>
+          </button>
+        )}
+        {started && (
+          <div className={`absolute inset-x-0 bottom-0 flex flex-col gap-1.5 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-2 pt-12 transition-opacity duration-200 sm:px-5 sm:pb-4 ${showControls ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+            <input
+              type="range"
+              min={0}
+              max={duration || 0}
+              step={0.05}
+              value={time}
+              onChange={(event) => seek(Number(event.target.value))}
+              aria-label="Seek film"
+              className="h-1 w-full cursor-pointer accent-white"
+            />
+            <div className="flex items-center gap-1">
+              <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause film" : "Play film"} className="press grid size-9 place-items-center rounded-lg text-white transition hover:bg-white/15">
+                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+              </button>
+              <button type="button" onClick={() => { if (video.current) video.current.muted = !video.current.muted; }} aria-label={muted ? "Turn sound on" : "Mute film"} className="press grid size-9 place-items-center rounded-lg text-white transition hover:bg-white/15">
+                {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+              </button>
+              <span className="px-1.5 text-xs font-semibold tabular-nums text-white">{clock(time)} / {clock(duration)}</span>
+              <button type="button" onClick={toggleFullscreen} aria-label={full ? "Exit fullscreen" : "Enter fullscreen"} className="press ml-auto grid size-9 place-items-center rounded-lg text-white transition hover:bg-white/15">
+                {full ? <Minimize size={18} /> : <Maximize size={18} />}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -614,8 +751,7 @@ function SiteFooter() {
           <p className="mt-2 text-xs font-medium text-muted-foreground">Everyone in the loop. Instantly.</p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-muted-foreground" aria-label="Footer navigation">
-          <a href="#features" className="text-muted-foreground no-underline hover:text-foreground">The essentials</a>
-          <a href="#up-next" className="text-muted-foreground no-underline hover:text-foreground">What’s next</a>
+          <a href="#features" className="text-muted-foreground no-underline hover:text-foreground">Features</a>
           <Link href="/demo" className="text-muted-foreground no-underline hover:text-foreground">The film</Link>
           <Link href="/login" className="text-muted-foreground no-underline hover:text-foreground">Login</Link>
         </nav>
@@ -628,7 +764,7 @@ function SiteFooter() {
 function MarketingPage() {
   const reducedMotion = useReducedMotion();
   const { status } = useSession();
-  const openHref = status === "authenticated" ? "/chat" : "/login";
+  const openHref = status === "unauthenticated" ? "/login" : "/chat";
 
   return (
     <div className="canvas min-h-screen overflow-hidden">
@@ -662,7 +798,7 @@ function MarketingPage() {
               transition={{ duration: 0.62, delay: 0.17, ease: glide }}
               className="mt-6 max-w-xl text-base font-medium leading-7 text-muted-foreground sm:text-lg sm:leading-8"
             >
-              Messages, photos, voice notes, and calls in real time—plus thoughtful new ways to make catching up feel effortless.
+              Messages, photos, voice notes, and calls in real time. Catch up in moments, hear clearly, and make plans together.
             </motion.p>
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
@@ -704,7 +840,6 @@ function MarketingPage() {
           </div>
         </div>
         <FeatureShowcase />
-        <NextUpSection />
         <FilmSection />
         <FinalCallToAction openHref={openHref} />
       </main>
@@ -719,7 +854,7 @@ export default function LandingPage() {
 
 export function DemoPage() {
   const { status } = useSession();
-  const openHref = status === "authenticated" ? "/chat" : "/login";
+  const openHref = status === "unauthenticated" ? "/login" : "/chat";
 
   return (
     <div className="canvas flex min-h-svh flex-col">
@@ -738,7 +873,7 @@ export function DemoPage() {
             Open Instant <ArrowUpRight size={15} />
           </Link>
           <Link href="/#features" className="press inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-extrabold text-foreground no-underline shadow-card">
-            See the essentials <ArrowRight size={15} />
+            See the features <ArrowRight size={15} />
           </Link>
         </div>
       </main>
